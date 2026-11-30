@@ -15,17 +15,17 @@ Redaccel's expertise comes from years of Reddit marketing: earned-visibility cam
 
 Differentiator: most GEO agencies are ex-SEO consultants who have never had a post removed. Redaccel spent years operating inside the hardest-moderated platform on the internet and knows what content survives scrutiny, by human moderators and by the LLM-based detection platforms now run (source: TechCrunch, July 6, 2026). That judgment is earned, not purchasable, and it decides which content AI engines can safely cite.
 
-## How Redaccel works: audit first, then two options
+## How Redaccel works: audit first, then the plan that fits
 
 Method: Redaccel only works the pages AI engines already cite when buyers in a niche ask what to choose. No guessing which sites might matter; the audit finds the cited pages and every placement goes onto them.
 
 1. Free AI visibility audit (always first, before any campaign)
-   Which engines (ChatGPT, Perplexity, Gemini, Google AI Mode, AI Overviews) name the brand and which name its competitors, the exact pages behind each answer, a place-by-place plan, and two tailored options with prices.
+   Which engines (ChatGPT, Perplexity, Gemini, Google AI Mode, AI Overviews) name the brand and which name its competitors, the exact pages behind each answer, a place-by-place plan, and which of Redaccel's three plans fits, with its price.
 
-2. Two options built from the audit
-   Focused: the most cited sources first, at a lower monthly cost, with a monthly share-of-voice report.
-   Full: every cited source type at once, more placements each month, the brand's own pages rebuilt for AI, and fixing wrong claims AI engines repeat about the brand.
-   The contents of each option vary by campaign and are set in the audit.
+2. Three plans, the same work at three sizes
+   Every plan: placements on the pages AI engines already cite in the niche, Reddit comments and posts in the threads the engines read, new pages for the brand's own site, and a monthly share-of-voice report.
+   The larger plans: more placements, Reddit threads and new pages each month, YouTube videos, more buyer questions tracked and weekly written updates.
+   The audit shows which plan fits and what goes into it.
 
 Channels: Reddit threads, best-of lists and listicles, comparison pages, review sites (G2, Trustpilot, Capterra, Clutch), YouTube, articles and PR placements, forums and communities, directories, and the brand's own pages.
 

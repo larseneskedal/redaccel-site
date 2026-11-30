@@ -66,3 +66,15 @@ def test_no_tier_prices_on_the_site():
     for rel, text in _site_texts():
         assert "$6,500" not in text, rel
         assert not re.search(r"\$12,000(?!\+)", text), rel
+
+
+def test_site_says_three_plans_not_two_options():
+    # Since 29 Nov 2026 there are three plans and the audit shows which fits. The old
+    # "two tailored options, a focused one and a full one" must not come back. The
+    # Black Week page is a dated offer that closed on 30 Nov and is left as it was.
+    old = re.compile(r"two (?:tailored )?options|both options|focused option|a full one|option (?:one|two)\b", re.I)
+    for rel, text in _site_texts():
+        if "black-week" in rel:
+            continue
+        m = old.search(text)
+        assert not m, "%s still says %r" % (rel, m.group(0))
