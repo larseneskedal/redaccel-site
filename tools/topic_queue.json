@@ -279,7 +279,9 @@
         "the studies and their sample sizes",
         "factors people repeat with zero evidence"
       ],
-      "status": "queued"
+      "status": "published",
+      "published": "2026-12-01",
+      "url": "https://www.redaccel.com/blog/ai-search-ranking-factors/"
     },
     {
       "slug": "schema-markup-for-ai-search",

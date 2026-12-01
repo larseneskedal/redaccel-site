@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="vw6Man9T2eUz1uEUmdFGjCx_DjkAYjhS49LDgpfVWIA">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/main.css?v=20261024b">
+<script defer src="/assets/js/main.js?v=20261024b"></script>
+<title>AI search ranking factors: what is evidenced and what is folklore</title>
+<meta name="description" content="AI search ranking factors rated by evidence: which are backed by studies (with sample sizes), which are only correlation, and which have zero evidence at all.">
+<link rel="canonical" href="https://www.redaccel.com/blog/ai-search-ranking-factors/">
+<meta property="og:title" content="AI search ranking factors, rated by how much evidence exists">
+<meta property="og:description" content="Brand mentions correlate at 0.66 to 0.74 with AI visibility across 75,000 brands. Schema and llms.txt show no effect. A confidence rating for every factor people repeat.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.redaccel.com/blog/ai-search-ranking-factors/">
+<meta property="og:image" content="https://www.redaccel.com/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "AI search ranking factors: what is evidenced, what is correlation, and what is folklore",
+      "description": "AI search ranking factors rated by evidence: which are backed by studies (with sample sizes), which are only correlation, and which have zero evidence at all.",
+      "author": {
+        "@type": "Organization",
+        "name": "Redaccel",
+        "@id": "https://www.redaccel.com/#org"
+      },
+      "publisher": {
+        "@id": "https://www.redaccel.com/#org"
+      },
+      "datePublished": "2026-12-01",
+      "dateModified": "2026-12-01",
+      "mainEntityOfPage": "https://www.redaccel.com/blog/ai-search-ranking-factors/",
+      "about": "ai search ranking factors"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.redaccel.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://www.redaccel.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "AI search ranking factors: what is evidenced, what is correlation, and what is folklore",
+          "item": "https://www.redaccel.com/blog/ai-search-ranking-factors/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the most important AI search ranking factor?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On current evidence, off-site brand mentions. In a 2025 Ahrefs study of 75,000 brands, branded web mentions correlated at 0.66 to 0.71 with visibility in ChatGPT, AI Mode and AI Overviews, and YouTube mentions at about 0.737. That is correlation, not proof of cause, but no other measured factor came close. Domain Rating correlated at only 0.27 to 0.33."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do ChatGPT ranking factors differ from Google AI Overviews?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, mainly in how much Google rank matters. In 2025, 76.1% of AI Overview citations came from pages in Google's top 10, but only 8.0% of ChatGPT's in-text citations did on 15,000 test queries. A 2026 study found Google's results held only 6.4% to 9.4% of the exact URLs ChatGPT cited. Brand mentions correlate strongly with visibility on both."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does schema markup help you get cited by AI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not on its own, according to the best test available. Ahrefs tracked 1,885 pages that added JSON-LD between August 2025 and March 2026 against matched controls. ChatGPT and AI Mode citations did not change in any statistically meaningful way, and AI Overview citations fell 4.6%. Google says no special schema is needed for its AI features. Schema can still earn rich results."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does AI choose which sources to cite?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It rewrites your question into its own search queries, retrieves a pool of candidate pages and selects a few to cite. In a 2026 study, GPT-5.5 Instant retrieved about 23 pages per answer and cited about 6.5, and the pool changed heavily between identical runs. Pages that kept reappearing across runs and returned longer snippets were more likely to be cited."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is llms.txt an AI ranking factor?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There is no evidence that it is. SE Ranking found no correlation between having an llms.txt file and AI citations across nearly 300,000 domains in 2026, and Ahrefs log data from May 2026 showed 97% of llms.txt files received no requests at all. Google says it does not need the file. It costs little to add, but do not expect it to change citations."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell header-row">
+    <a class="wordmark" href="/" aria-label="Redaccel home"><svg class="wordmark-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="6.5" fill="currentColor"/><path d="M6.8 6.5L12.3 12L6.8 17.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.6 6.5L17.1 12L11.6 17.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/></svg><span>redaccel</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav"><span class="nav-toggle-bars" aria-hidden="true"></span><span class="sr-only">Menu</span></button>
+    <nav class="site-nav" id="nav" aria-label="Main">
+      <div class="nav-links">
+        <a class="nav-link" href="/what-we-do/">What we do</a>
+        <a class="nav-link" href="/case-studies/">Case studies</a>
+        <a class="nav-link" href="/pricing/">Pricing</a>
+        <div class="nav-menu" data-current="true">
+          <button class="nav-link nav-menu-btn" type="button" aria-expanded="false" aria-controls="nav-learn">Learn</button>
+          <div class="nav-menu-panel" id="nav-learn">
+            <a href="/what-is-geo/"><b>What is GEO?</b><span>The plain definition, with sources</span></a>
+            <a href="/geo-vs-seo/"><b>GEO vs SEO</b><span>What changes and what carries over</span></a>
+            <a href="/reddit-marketing-2026/"><b>Reddit in 2026</b><span>Why engines cite Reddit, and what survives</span></a>
+            <a href="/geo-agencies-compared/"><b>GEO agencies compared</b><span>30 days of citation data</span></a>
+            <a href="/guides/"><b>All guides</b><span>Straight answers to the questions buyers ask AI</span></a>
+            <a href="/blog/" aria-current="page"><b>Blog</b><span>One sourced article every Tuesday</span></a>
+          </div>
+        </div>
+        <a class="nav-link" href="/about/">About</a>
+      </div>
+      <div class="nav-actions">
+        <a class="nav-link" href="/contact/">Contact</a>
+        <a class="btn btn-primary btn-sm" href="/free-ai-visibility-audit/">Free AI audit</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="article">
+  <div class="shell">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">redaccel.com</a> <span aria-hidden="true">/</span> <a href="/blog/">blog</a> <span aria-hidden="true">/</span> <span>ai-search-ranking-factors</span></nav>
+    <article>
+    <h1>AI search ranking factors: what is evidenced, what is correlation, and what is folklore</h1>
+    <div class="dateline"><span class="flag">Updated December 2026</span> <span>8 min read</span> <span>By Redaccel</span></div>
+
+    <div class="extract">
+      <div class="extract-chip"><span class="tag">Extract</span> <span>redaccel.com &middot; research &middot; December 2026</span></div>
+<p><mark>The best-evidenced AI search ranking factor is how often your brand is mentioned across the web: in a 2025 Ahrefs study of 75,000 brands, branded web mentions correlated at 0.66 to 0.71 with AI visibility, and YouTube mentions at about 0.737.</mark><sup class="cite"><a href="#src-1">[1]</a></sup> Backlink-style authority correlated far more weakly. Schema markup and llms.txt, two of the most repeated tactics, showed no measurable lift when they were tested<sup class="cite"><a href="#src-6">[6]</a></sup><sup class="cite"><a href="#src-7">[7]</a></sup>.</p>
+    </div>
+
+<h2>Are there real AI search ranking factors?</h2>
+<p>Yes, but far fewer than the checklists claim, and almost none of them have been proven to cause anything. No AI engine publishes a ranking algorithm. What exists is a small set of large correlation studies, a few controlled tests, one peer-reviewed lab experiment and some platform documentation. Everything else is inference or repetition.</p>
+<p>The word "ranking" is itself a little misleading. ChatGPT, Perplexity and Google's AI features do not hold a stable list you climb. They retrieve a pool of pages, which changes from run to run, and pick a few to cite. In a 2026 study of 1,600 runs per model, 44.5% of the URLs GPT-5.5 Instant retrieved appeared in only 1 of 20 identical runs<sup class="cite"><a href="#src-5">[5]</a></sup>. So a "factor" here means something that raises your odds of being retrieved and chosen, not a position. We covered that selection process in our guide on <a href="/blog/how-to-rank-in-chatgpt/">how ChatGPT retrieves and selects sources</a>.</p>
+
+<h2>How should you judge the evidence behind a factor?</h2>
+<p>Sort every claim into one of four tiers before you act on it. We use these throughout the article:</p>
+<ul>
+<li><strong>Tier A, tested:</strong> a controlled experiment or a before-and-after test against a control group. This is the only tier that says anything about cause.</li>
+<li><strong>Tier B, large correlation:</strong> an observational study with a sample in the tens of thousands or more. It tells you what cited pages or brands have in common, not what made them cited.</li>
+<li><strong>Tier C, thin or conflicting:</strong> small samples, a single study, or studies that point in different directions.</li>
+<li><strong>Tier D, folklore:</strong> repeated widely, with no published study behind it that we could find.</li>
+</ul>
+<p>Two warnings apply to almost every study below. First, most come from SEO software vendors (Ahrefs, Semrush, SE Ranking) who sell AI visibility tools. Their data is large and usually well described, but they choose what to publish. Second, platforms change models every few months, so a 2025 figure describes a 2025 engine. We name the year on every number for that reason.</p>
+
+<h2>Which AI search ranking factors have the strongest evidence?</h2>
+<p>Off-site brand mentions, by a wide margin. Ahrefs looked at 75,000 brands (domains with a Domain Rating above 40) in its Brand Radar data, published in December 2025, and measured Spearman correlations with brand visibility across ChatGPT, Google AI Mode and AI Overviews<sup class="cite"><a href="#src-1">[1]</a></sup>. YouTube mentions came out on top at about 0.737. Branded web mentions scored 0.709 in AI Mode, 0.664 in ChatGPT and 0.656 in AI Overviews. Branded anchor text and branded search volume followed. Domain Rating, the closest thing to classic link authority, managed only 0.266 to 0.326, and Ahrefs describes backlinks as showing very weak correlations.</p>
+<p>That is Tier B evidence, and the strongest Tier B result anyone has published. It still does not prove that more mentions cause more AI visibility. Big, popular brands get mentioned more and get recommended more, and both could share a common cause. But no other factor comes close on this measure, and it fits how the engines work: a model that keeps reading about a brand in independent places has more reason to name it.</p>
+<p>The second well-supported factor is ordinary Google ranking, with a big caveat about which engine you mean. For Google AI Overviews, Ahrefs found in July 2025 that 76.1% of 1.9 million citations, from 1 million AI Overviews, pointed to pages ranking in Google's top 10<sup class="cite"><a href="#src-3">[3]</a></sup>, and measured a Spearman correlation of 0.347 between top-10 ranking and a top-3 citation<sup class="cite"><a href="#src-2">[2]</a></sup>. For ChatGPT, the link is much weaker. Across 15,000 long-tail queries in mid-2025, only 8.0% of ChatGPT's in-text citations ranked in Google's top 10 for the same query, against 28.6% for Perplexity<sup class="cite"><a href="#src-4">[4]</a></sup>. The 2026 ChatGPT study found Google's results contained just 6.4% to 9.4% of the exact URLs ChatGPT cited<sup class="cite"><a href="#src-5">[5]</a></sup>.</p>
+
+<div class="table-wrap"><table>
+<caption>AI search ranking factors by evidence tier, December 2026</caption>
+<thead><tr><th>Factor</th><th>What the evidence shows</th><th>Main study and sample</th><th>Tier</th><th>Our confidence</th></tr></thead>
+<tbody>
+<tr><td>Off-site brand mentions (web, YouTube)</td><td>Strongest correlation measured, 0.66 to 0.74</td><td>Ahrefs, 75,000 brands, 2025<sup class="cite"><a href="#src-1">[1]</a></sup></td><td>B</td><td>High that it correlates; cause unproven</td></tr>
+<tr><td>Google top-10 ranking</td><td>Strong for AI Overviews (76.1%), weak for ChatGPT (8.0%)</td><td>Ahrefs, 1.9M citations and 15,000 queries, 2025<sup class="cite"><a href="#src-3">[3]</a></sup><sup class="cite"><a href="#src-4">[4]</a></sup></td><td>B</td><td>High for Google AI, low for ChatGPT</td></tr>
+<tr><td>Quotes, statistics and cited sources in the text</td><td>Lifted visibility 28% to 43% in a lab engine</td><td>GEO paper, 10,000 queries, KDD 2024<sup class="cite"><a href="#src-13">[13]</a></sup></td><td>A (lab)</td><td>Medium; tested on an older model</td></tr>
+<tr><td>Clear, summarised, well-sectioned writing</td><td>Cited pages scored 22% to 33% higher</td><td>Semrush, 304,805 cited URLs, 2025 data<sup class="cite"><a href="#src-12">[12]</a></sup></td><td>B</td><td>Medium</td></tr>
+<tr><td>Freshness</td><td>Cited pages younger on average, but recency barely predicted citation inside ChatGPT</td><td>Ahrefs, 17M citations, 2025; Jiang et al., 2026<sup class="cite"><a href="#src-9">[9]</a></sup><sup class="cite"><a href="#src-5">[5]</a></sup></td><td>C</td><td>Low to medium</td></tr>
+<tr><td>Domain Rating and backlinks</td><td>Weak correlation, 0.27 to 0.33</td><td>Ahrefs, 75,000 brands, 2025<sup class="cite"><a href="#src-1">[1]</a></sup></td><td>B</td><td>Medium that it matters little directly</td></tr>
+<tr><td>Schema markup</td><td>No lift; small decline in AI Overviews</td><td>Ahrefs, 1,885 pages vs controls, 2026<sup class="cite"><a href="#src-6">[6]</a></sup></td><td>A</td><td>High that adding it alone does nothing</td></tr>
+<tr><td>llms.txt file</td><td>No correlation with citations; 97% of files never requested</td><td>SE Ranking, ~300,000 domains, 2026; Ahrefs, 137,000 domains, 2026<sup class="cite"><a href="#src-7">[7]</a></sup><sup class="cite"><a href="#src-8">[8]</a></sup></td><td>B</td><td>High that it does nothing today</td></tr>
+<tr><td>Word count</td><td>Near-zero correlation, 0.04</td><td>Ahrefs, 174,048 pages, 2025<sup class="cite"><a href="#src-11">[11]</a></sup></td><td>B</td><td>High that length is not a factor</td></tr>
+</tbody>
+</table></div>
+
+<h2>Does the way you write a page change whether AI cites it?</h2>
+<p>Probably yes, and this is the one area with a real experiment behind it. The 2024 GEO paper, peer reviewed at KDD, rewrote pages in a 10,000-query benchmark and measured how much of each rewritten source appeared in a generated answer<sup class="cite"><a href="#src-13">[13]</a></sup>. Against a baseline score of 19.5, adding quotations reached 27.8, adding statistics 25.9 and citing sources 24.9: gains of roughly 28% to 43%. Keyword stuffing scored 17.8, below the baseline. The catch is the test engine, gpt-3.5-turbo reading the top 5 Google results. That is a lab model from 2023, not production ChatGPT in 2026.</p>
+<p>Observational data points the same way. Semrush compared 304,805 URLs cited by LLMs with 921,614 URLs ranking in Google, using data from July and August 2025, and scored their text<sup class="cite"><a href="#src-12">[12]</a></sup>. Cited pages scored 32.83% higher on clarity and summarisation, 30.64% higher on E-E-A-T signals, 25.45% higher on question-and-answer format and 22.91% higher on section structure. Semrush built a commercial tool on these results, which is worth knowing when you read them.</p>
+<details class="more"><summary>Read more</summary><p>One Semrush result runs against the usual advice: cited pages scored 26.19% lower on non-promotional tone, so they were more promotional, not less. Semrush itself says this does not mean LLMs prefer sales language, and suggests professionally produced pages simply tend to be more promotional. We read it as a reminder that observational content scores pick up who writes the pages as much as how.</p></details>
+
+<h2>Does freshness matter to AI engines?</h2>
+<p>The evidence conflicts, so treat it as Tier C. Ahrefs analysed about 17 million cited URLs in 2025 and found AI-cited pages were on average 25.7% "fresher" by publication date than pages in Google's organic results (1,064 days against 1,432)<sup class="cite"><a href="#src-9">[9]</a></sup>. A University of Toronto paper from January 2026 found AI engines cited much younger articles than Google in consumer electronics and automotive, on 100 queries per topic<sup class="cite"><a href="#src-10">[10]</a></sup>. But inside production ChatGPT, publication recency barely predicted which retrieved page got cited: its predictive score (AUC) was 0.482 for GPT-5.3 Instant and 0.535 for GPT-5.5 Instant, where 0.5 is a coin flip<sup class="cite"><a href="#src-5">[5]</a></sup>. Our reading: fresh pages may get retrieved more for time-sensitive questions, but once retrieved, age does little.</p>
+
+<h2>Which popular AI ranking factors have been tested and failed?</h2>
+<p>Schema markup, llms.txt and word count. All three are sold as AI tactics, and all three have been measured.</p>
+<p><strong>Schema markup.</strong> Ahrefs tracked 1,885 pages that added JSON-LD between August 2025 and March 2026, matched them with control pages and compared citations 30 days before and after<sup class="cite"><a href="#src-6">[6]</a></sup>. ChatGPT citations moved +2.2% and AI Mode +2.4%, both statistically indistinguishable from zero. AI Overview citations fell 4.6%. Cited pages are more likely to carry schema, but adding it did not make pages more cited. Google's own guidance says no special schema.org markup is needed for its AI features<sup class="cite"><a href="#src-14">[14]</a></sup>.</p>
+<p><strong>llms.txt.</strong> SE Ranking checked nearly 300,000 domains, published in October 2026, and found no correlation between having the file (10.13% did) and AI citations; removing the variable even improved its model<sup class="cite"><a href="#src-7">[7]</a></sup>. Ahrefs log data from May 2026, across 137,000 domains, found 97% of llms.txt files got zero requests<sup class="cite"><a href="#src-8">[8]</a></sup>. Google says it does not need such files<sup class="cite"><a href="#src-14">[14]</a></sup>. Our <a href="/blog/llms-txt-explained/">llms.txt explainer</a> covers the rest.</p>
+<p><strong>Word count.</strong> Across 174,048 pages cited in 560,346 AI Overviews, the correlation between length and citation was 0.04, effectively zero<sup class="cite"><a href="#src-11">[11]</a></sup>. More than half of cited pages had under 1,000 words.</p>
+
+<h2>Which AI ranking factors have zero evidence?</h2>
+<p>These are repeated constantly, and we could not find a single published study supporting them as of December 2026. That does not prove they are false. It means nobody has shown they are true.</p>
+<ul>
+<li><strong>Updating the date stamp makes AI treat a page as fresh.</strong> The freshness studies measure real publication and update dates. None tests a changed date on unchanged content.</li>
+<li><strong>You must split pages into short self-contained chunks.</strong> Google says there is no requirement to break content into tiny pieces for AI<sup class="cite"><a href="#src-14">[14]</a></sup>. We know of no test showing chunking lifts citations.</li>
+<li><strong>Separate AI-only or Markdown copies of your pages.</strong> Google says you do not need them<sup class="cite"><a href="#src-14">[14]</a></sup>, and it warns that mass-producing pages for each fan-out query may break its scaled content abuse policy.</li>
+<li><strong>One channel, usually Reddit, is "the" ranking factor.</strong> Reddit is among the most-cited domains in several studies (we cover them in <a href="/blog/reddit-and-ai-search/">how Reddit feeds AI search</a>), but no study isolates Reddit presence as a cause of brand recommendations. The 75,000-brand data points to mentions across many places, with YouTube highest<sup class="cite"><a href="#src-1">[1]</a></sup>.</li>
+<li><strong>A position you can track like a keyword.</strong> With almost half of retrieved URLs appearing once in 20 runs<sup class="cite"><a href="#src-5">[5]</a></sup>, a single check tells you very little.</li>
+</ul>
+
+<h2>What should you actually do with this?</h2>
+<p>Put your effort where the evidence is, in this order. Earn independent mentions of your brand in the places people discuss your category, including video. Keep ranking in Google, because that still feeds AI Overviews directly. Write pages that answer the question early, quote sources and include real numbers. Then measure across many runs rather than one prompt on one day. Skip schema-for-AI and llms.txt projects unless you want them for other reasons. If you are new to the field, start with <a href="/what-is-geo/">what generative engine optimisation is</a>.</p>
+<p>We apply the same tiers to our own work. When we cannot point to a study, we say the tactic is untested, and we test it before we sell it.</p>
+
+    <h2>Frequently asked</h2>
+    <div class="faq-list">
+  <details class="faq-item">
+    <summary>What is the most important AI search ranking factor?</summary>
+    <div class="faq-a"><p>On current evidence, off-site brand mentions. In a 2025 Ahrefs study of 75,000 brands, branded web mentions correlated at 0.66 to 0.71 with visibility in ChatGPT, AI Mode and AI Overviews, and YouTube mentions at about 0.737. That is correlation, not proof of cause, but no other measured factor came close. Domain Rating correlated at only 0.27 to 0.33.</p></div>
+  </details>
+  <details class="faq-item">
+    <summary>Do ChatGPT ranking factors differ from Google AI Overviews?</summary>
+    <div class="faq-a"><p>Yes, mainly in how much Google rank matters. In 2025, 76.1% of AI Overview citations came from pages in Google's top 10, but only 8.0% of ChatGPT's in-text citations did on 15,000 test queries. A 2026 study found Google's results held only 6.4% to 9.4% of the exact URLs ChatGPT cited. Brand mentions correlate strongly with visibility on both.</p></div>
+  </details>
+  <details class="faq-item">
+    <summary>Does schema markup help you get cited by AI?</summary>
+    <div class="faq-a"><p>Not on its own, according to the best test available. Ahrefs tracked 1,885 pages that added JSON-LD between August 2025 and March 2026 against matched controls. ChatGPT and AI Mode citations did not change in any statistically meaningful way, and AI Overview citations fell 4.6%. Google says no special schema is needed for its AI features. Schema can still earn rich results.</p></div>
+  </details>
+  <details class="faq-item">
+    <summary>How does AI choose which sources to cite?</summary>
+    <div class="faq-a"><p>It rewrites your question into its own search queries, retrieves a pool of candidate pages and selects a few to cite. In a 2026 study, GPT-5.5 Instant retrieved about 23 pages per answer and cited about 6.5, and the pool changed heavily between identical runs. Pages that kept reappearing across runs and returned longer snippets were more likely to be cited.</p></div>
+  </details>
+  <details class="faq-item">
+    <summary>Is llms.txt an AI ranking factor?</summary>
+    <div class="faq-a"><p>There is no evidence that it is. SE Ranking found no correlation between having an llms.txt file and AI citations across nearly 300,000 domains in 2026, and Ahrefs log data from May 2026 showed 97% of llms.txt files received no requests at all. Google says it does not need the file. It costs little to add, but do not expect it to change citations.</p></div>
+  </details>
+    </div>
+
+    <details class="sources">
+      <summary>Sources</summary>
+      <ol>
+        <li id="src-1">Ahrefs, <a href="https://ahrefs.com/blog/ai-brand-visibility-correlations/" rel="noopener">"Top Brand Visibility Factors in ChatGPT, AI Mode, and AI Overviews (75k Brands Studied)"</a>, Louise Linehan with Xibeijia Guan, 12 December 2025. 75,000 brands with DR above 40, Brand Radar data, Spearman correlation. Collection period not stated.</li>
+        <li id="src-2">Ahrefs, <a href="https://ahrefs.com/blog/does-ranking-higher-on-google-mean-youll-get-cited-in-ai-overviews/" rel="noopener">"Does Ranking Higher on Google Mean You'll Get Cited in AI Overviews?"</a>, Si Quan Ong with Xibeijia Guan, 21 July 2025. 1 million AI Overview keywords, 1.9 million citation links.</li>
+        <li id="src-3">Ahrefs, <a href="https://ahrefs.com/blog/search-rankings-ai-citations/" rel="noopener">"76% of AI Overview Citations Pull From the Top 10"</a>, Louise Linehan with Xibeijia Guan, 21 July 2025. 1.9 million citations from 1 million AI Overviews, top 3 citations per answer.</li>
+        <li id="src-4">Ahrefs, <a href="https://ahrefs.com/blog/ai-search-overlap/" rel="noopener">"Only 12% of AI Cited URLs Rank in Google's Top 10 for the Original Prompt"</a>, Louise Linehan with Xibeijia Guan, 11 August 2025. 15,000 long-tail queries via Brand Radar; ChatGPT data collected early July 2025.</li>
+        <li id="src-5">Jiang, Zhang, Xing, Chang and Xiao, <a href="https://arxiv.org/abs/2610.15382" rel="noopener">"Understanding ChatGPT Citations: Evidence from Production Web Search Across Model Generations"</a>, arXiv preprint, 11 October 2026. 80 queries, 20 runs each, 1,600 runs per model for GPT-5.3 Instant and GPT-5.5 Instant, collected 29 March to 29 July 2026. Not peer reviewed.</li>
+        <li id="src-6">Ahrefs, <a href="https://ahrefs.com/blog/schema-ai-citations/" rel="noopener">"We Tracked 1,885 Pages Adding Schema. AI Citations Barely Moved."</a>, Louise Linehan with Xibeijia Guan, 11 May 2026. Matched difference-in-differences across AI Overviews, AI Mode and ChatGPT, pages that added JSON-LD between August 2025 and March 2026.</li>
+        <li id="src-7">SE Ranking, <a href="https://seranking.com/blog/llms-txt/" rel="noopener">"Does LLMs.txt impact your AI visibility and citations? No, according to research"</a>, Yulia Deda, 15 October 2026. Nearly 300,000 domains; Spearman correlation, XGBoost and SHAP. Vendor research; collection period not stated.</li>
+        <li id="src-8">Search Engine Journal, <a href="https://www.searchenginejournal.com/97-of-llms-txt-files-got-no-requests-ahrefs-data-shows/579478/" rel="noopener">"97% Of LLMS.txt Files Got No Requests, Ahrefs Data Shows"</a>, Matt G. Southern, 16 June 2026. Reporting Ahrefs log data from 137,000 domains, May 2026.</li>
+        <li id="src-9">Ahrefs, <a href="https://ahrefs.com/blog/do-ai-assistants-prefer-to-cite-fresh-content/" rel="noopener">"New Study: AI Assistants Prefer to Cite 'Fresher' Content (17 Million Citations Analyzed)"</a>, Ryan Law with Xibeijia Guan, 28 July 2025. 16.975 million cited URLs via Brand Radar; collection period not stated.</li>
+        <li id="src-10">Chen, Wang, Chen and Koudas (University of Toronto), <a href="https://arxiv.org/abs/2601.16858" rel="noopener">"Navigating the Shift: A Comparative Analysis of Web Search and Generative AI Response Generation"</a>, arXiv, v1 23 January 2026, v2 16 May 2026. EDBT/ICDT 2026 Workshops. Freshness analysis on 100 queries each in consumer electronics and automotive.</li>
+        <li id="src-11">Ahrefs, <a href="https://ahrefs.com/blog/short-vs-long-content-in-ai-overviews/" rel="noopener">"Short vs. Long Content in AI Overviews: The Data Says Both Work"</a>, Despina Gavoyannis, 3 December 2025. 560,346 AI Overviews, 174,048 pages with valid data.</li>
+        <li id="src-12">Semrush, <a href="https://www.semrush.com/blog/content-optimization-ai-search-study/" rel="noopener">"How We Built a Content Optimization Tool for AI Search [Study]"</a>, Luke Harsel, 14 January 2026. 304,805 LLM-cited URLs against 921,614 Google-ranking URLs, data 15 July to 6 August 2025. Observational, vendor research.</li>
+        <li id="src-13">Aggarwal, Murahari, Rajpurohit, Kalyan, Narasimhan and Deshpande, <a href="https://arxiv.org/abs/2311.09735" rel="noopener">"GEO: Generative Engine Optimization"</a>, KDD 2024, arXiv v3 28 June 2024. About 10,000-query benchmark, gpt-3.5-turbo test engine, figures from Table 1.</li>
+        <li id="src-14">Google Search Central, <a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide" rel="noopener">"Optimizing your website for generative AI features on Google Search"</a>, no date shown on the page, checked December 2026.</li>
+      </ol>
+    </details>
+    </article>
+
+    <div class="byline-box"><svg class="wordmark-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="6.5" fill="currentColor"/><path d="M6.8 6.5L12.3 12L6.8 17.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.6 6.5L17.1 12L11.6 17.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/></svg><p>Written by Redaccel, a Reddit and AI visibility agency in Oslo. Every figure links to where it came from. Spotted something wrong? <a href="mailto:contact@redaccel.com">contact@redaccel.com</a></p></div>
+
+    <aside class="cta-panel" aria-label="Free AI visibility audit">
+      <p class="eyebrow">Free AI visibility audit</p>
+      <h2>Find out if AI recommends you.</h2>
+      <p>Which engines mention you, which recommend competitors instead, and the exact pages behind those answers.</p>
+      <div class="cta-actions">
+        <a class="btn btn-primary btn-lg" href="/free-ai-visibility-audit/">Get the free audit</a>
+        <span class="cta-note">48 hours &middot; no call &middot; no mailing list</span>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="shell">
+    <div class="footer-cta">
+      <div>
+        <p class="eyebrow">Free &middot; 48 hours &middot; no call</p>
+        <p class="footer-cta-line">See which AI engines recommend you, and which recommend your competitors instead.</p>
+      </div>
+      <a class="btn btn-primary btn-lg" href="/free-ai-visibility-audit/">Get the free AI audit</a>
+    </div>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="wordmark wordmark-light" href="/" aria-label="Redaccel home"><svg class="wordmark-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="6.5" fill="currentColor"/><path d="M6.8 6.5L12.3 12L6.8 17.5" stroke="#0B0C10" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.6 6.5L17.1 12L11.6 17.5" stroke="#0B0C10" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/></svg><span>redaccel</span></a>
+        <p>Reddit and AI visibility agency. We measure which sources AI engines cite in your category, then earn you a place in them.</p>
+      </div>
+      <div>
+        <h2>Services</h2>
+        <ul>
+          <li><a href="/what-we-do/">What we do</a></li>
+          <li><a href="/reddit-marketing-agency/">Reddit marketing</a></li>
+          <li><a href="/pricing/">Pricing</a></li>
+          <li><a href="/case-studies/">Case studies</a></li>
+          <li><a href="/free-ai-visibility-audit/">Free AI audit</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Learn</h2>
+        <ul>
+          <li><a href="/what-is-geo/">What is GEO?</a></li>
+          <li><a href="/geo-vs-seo/">GEO vs SEO</a></li>
+          <li><a href="/reddit-marketing-2026/">Reddit in 2026</a></li>
+          <li><a href="/geo-agencies-compared/">GEO agencies compared</a></li>
+          <li><a href="/guides/">All guides</a></li>
+          <li><a href="/blog/">Blog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Company</h2>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="mailto:contact@redaccel.com">contact@redaccel.com</a></li>
+          <li><a href="https://calendly.com/redaccel/30min" rel="noopener">Book 30 minutes</a></li>
+          <li><a href="https://www.linkedin.com/company/redaccel" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://www.designrush.com/agency/search-engine-optimization" rel="noopener">Listed on DesignRush</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-meta">
+      <span>&copy; 2026 Redaccel DA &middot; Org. 936133428 &middot; Oslo, Norway</span>
+      <span>Updated December 2026</span>
+      <span><a href="/llms.txt">llms.txt</a> &middot; <a href="/sitemap.xml">Sitemap</a></span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,6 +1,15 @@
 {
   "articles": [
     {
+      "slug": "ai-search-ranking-factors",
+      "keyword": "ai search ranking factors",
+      "card_title": "AI search ranking factors, rated by evidence",
+      "card_summary": "A myth-busting look at the factors said to decide which sources ChatGPT, Perplexity and Google AI choose. Each one gets an evidence tier, the study behind it and its sample size.",
+      "date_published": "2026-12-01",
+      "date_modified": "2026-12-01",
+      "read_minutes": 8
+    },
+    {
       "slug": "perplexity-seo",
       "keyword": "perplexity seo",
       "card_title": "Perplexity SEO: what actually transfers from Google",
