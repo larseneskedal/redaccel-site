@@ -602,3 +602,13 @@ def test_anonymous_case_pages_are_served_listed_and_linked(client, slug):
     assert "\u2014" not in html and "\u2013" not in html
     assert "<img" not in html.split("<main", 1)[1].split("</main>", 1)[0]
 
+
+def test_restaurant_case_states_before_and_after_only():
+    # Johan, 2026-12-03: a relative percent printed beside two percentages reads as bad arithmetic.
+    for page in ("case-studies/restaurant-in-europe/index.html", "case-studies/index.html", "index.html",
+                 "about/index.html", "llms.txt", "llms-full.txt"):
+        text = open(os.path.join(SITE, page), encoding="utf-8").read()
+        assert "26%" not in text and "26 percent" not in text, page
+    html = open(os.path.join(SITE, "case-studies", "restaurant-in-europe", "index.html"), encoding="utf-8").read()
+    assert "1 of 8" in html and "39 of 67" in html
+

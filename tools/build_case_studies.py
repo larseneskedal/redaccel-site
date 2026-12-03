@@ -94,7 +94,7 @@ CASES = [
         "deliverables": "5 Reddit posts and 29 comments live when the month was read, 3 YouTube videos, 6 answers and responses on open platforms, and articles on sites the engines already cite",
         "title": "Case study: an online course business, 3x share of voice in AI answers in the first month",
         "meta": "How Redaccel took an online course business from 1.6 percent to 5.2 percent share of voice in AI answers in its first campaign month, with 25 of 40 answers naming it citing a page we placed. Client not named.",
-        "stats": [("3x", "share of voice in AI answers in the first month, from 1.6% to 5.2%"), ("25 of 40", "AI answers naming the business cited a page we placed, up from 1 of 11"), ("402", "AI answers cited a page we placed or worked on")],
+        "stats": [("3x", "share of voice in AI answers in the first month, from 1.6% to 5.2%"), ("62%", "of AI answers naming the business cite a page we placed, up from 9%: 1 of 11, then 25 of 40"), ("402", "AI answers cited a page we placed or worked on")],
         "h_objective": "The situation",
         "objective": "An online course business in a crowded category, where buyers ask AI which course to pick before they pay. On the first day of daily tracking its share of voice in those answers was 1.6 percent, and the few answers that named it leaned on course marketplaces, review sites and its own site.",
         "strategy": [
@@ -107,7 +107,7 @@ CASES = [
         "h_results": "The numbers",
         "results": [
             "Share of voice in AI answers went from 1.6 percent on the first day of daily tracking, 12 October 2026, to an average of 5.2 percent over the seven days to 18 November. That is a little over three times the starting point.",
-            "In the week of 20 October, 1 of the 11 AI answers that named the business cited a page we had placed. In the week to 16 November it was 25 of 40.",
+            "In the week of 20 October, 1 of the 11 AI answers that named the business cited a page we had placed (9 percent). In the week to 16 November it was 25 of 40 (62 percent).",
             "402 AI answers cited a page we had placed or worked on: a post, a comment thread, a video or an article. Each page is counted from its first day live to 16 November.",
             "In the week of 20 October Gemini did not name the business in any of its 98 answers. In the week to 16 November it named it in 6 of 189.",
             "In that last week YouTube and Reddit were the two sources cited most in the answers naming the business, and the pages behind them were ours.",
@@ -127,11 +127,12 @@ CASES = [
         "blurb": "First place on the guide pages the AI engines read for guest questions, plus Reddit and video, measured against the audit.",
         "flag": "AI visibility campaign",
         "deliverables": "first place on a top restaurants page and first in four more guide lists, Reddit comments and posts in the threads the engines cite, two YouTube videos and a brief for the restaurant's own website",
-        "title": "Case study: a restaurant in Europe, named in 26 percent more AI answers after one month",
-        "meta": "How Redaccel took a restaurant in Europe from 45.6 percent to 57.6 percent of AI answers naming it in one month, on the same questions and engines as the audit. ChatGPT names it in 82 percent of its answers. Client not named.",
-        "stats": [("+26%", "more AI answers name the restaurant after one month: 57.6%, up from 45.6%"), ("82%", "of ChatGPT answers name it, up from 70% at the audit"), ("203", "AI answers cited our top guide placement in its first 17 days")],
+        "title": "Case study: a restaurant in Europe, from 13 percent to 58 percent of AI answers on a first-time visitor's dinner question in one month",
+        "meta": "How Redaccel took a restaurant in Europe from 13 percent to 58 percent of AI answers naming it when a first-time visitor asks where to have dinner, in one month, and from 45.6 percent to 57.6 percent across all guest questions. ChatGPT names it in 82 percent of its answers. Client not named.",
+        "card_metric": ("13% &rarr; 58%", "of AI answers name the restaurant when a first-time visitor asks where to have dinner, after one month"),
+        "stats": [("58%", "of AI answers name the restaurant when a first-time visitor asks where to have dinner, up from 13% at the audit: 1 of 8 answers, then 39 of 67"), ("82%", "of ChatGPT answers name it (402 of 487), more than any other restaurant we track"), ("57.6%", "of answers across all guest questions name it, up from 45.6% at the audit")],
         "h_objective": "The situation",
-        "objective": "A restaurant whose guests ask AI where to eat before they book. At the audit the engines named it in 45.6 percent of the answers to those questions, and it held 13.5 percent of all the restaurant mentions in them.",
+        "objective": "A restaurant whose guests ask AI where to eat before they book. At the audit the engines named it in 45.6 percent of the answers to those questions, and in 1 of 8 answers when a first-time visitor asked where to have dinner.",
         "strategy": [
             "The audit recorded which pages the engines cite when guests ask where to eat. Those pages became the target list.",
             "Placements on the guide pages the engines already read: first place on a top restaurants page, and first in four more guide lists.",
@@ -141,7 +142,8 @@ CASES = [
         ],
         "h_results": "The numbers",
         "results": [
-            "Over the month the AI engines named the restaurant in 57.6 percent of answers (846 of 1,469), against 45.6 percent at the audit (93 of 204), on the same questions and the same engines. That is 12 points, or 26 percent more answers.",
+            "When a first-time visitor asks AI where to have dinner to try the local cuisine, the restaurant was named in 1 of 8 answers at the audit (13 percent) and in 39 of 67 answers over the month (58 percent).",
+            "Across all the guest questions, on the same engines, it was named in 57.6 percent of answers over the month (846 of 1,469), against 45.6 percent at the audit (93 of 204).",
             "ChatGPT named it in 82 percent of its answers (402 of 487), up from 70 percent at the audit, and gave it a larger share of mentions than any other restaurant we track.",
             "Google's AI Overviews went from 39 percent to 56.8 percent, and Gemini from 23 percent to 33 percent.",
             "On questions asked in English, the ones visitors ask, it went from 45.3 percent to 63.8 percent.",
@@ -310,7 +312,7 @@ def hub_page():
           <p>%s</p>
           <div class="case-metric"><b>%s</b><span>%s</span></div>
         </article>""" % (' style="grid-column: 1 / -1"' if i == 0 else "", c["kicker"], c["slug"], c["name"], c["blurb"],
-                         c["stats"][0][0], c["stats"][0][1])
+                         c.get("card_metric", c["stats"][0])[0], c.get("card_metric", c["stats"][0])[1])
         for i, c in enumerate(CASES))
     head = _parts.head("Redaccel case studies: AI visibility and Reddit campaigns with the numbers",
                        "Five Redaccel campaigns with the results stated plainly: $300K+ in new annual recurring revenue after a $13K campaign, 3x share of voice in AI answers in a month, a number 1 Google ranking held for over a year, and a site where ChatGPT is the biggest known source of buyers.",
