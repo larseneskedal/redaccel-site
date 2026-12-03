@@ -526,3 +526,79 @@ def test_audit_accepts_a_source_tag_and_logs_it(client, smtp, capsys):
     assert r.status_code == 200
     assert len(smtp.sent) == 1
     assert '"source": "black-week"' in capsys.readouterr().out
+
+
+# ---------------------------------------------------------------------------
+# Anonymous case studies (2026-12-03)
+# ---------------------------------------------------------------------------
+
+# Clients that have not agreed to be named must not be recognisable anywhere on the site:
+# no name, place, product, community or keyword. This repo is public, so the words themselves
+# are not written here; these are the first 16 hex characters of the SHA-256 of each lowercase
+# word or two-word phrase. The list of words is kept outside this repo.
+WITHHELD = {
+    "0720f20c6fb56d2b",
+    "0a76cd1bb0a67576",
+    "0dd94d6a445e44a0",
+    "10100498111fd883",
+    "1eb833ba2b3aa981",
+    "238b42aeff7d81f6",
+    "23f561a4f294eeb0",
+    "276d27d38b6d901a",
+    "386889a66f765f73",
+    "46d37c056327a243",
+    "49b2fcad93a4c1db",
+    "52a76477eb951baf",
+    "6a608aed385487b5",
+    "7b0aaacd69a8b83a",
+    "7d07d26eb6a64e3a",
+    "856f08f94e331687",
+    "903353f0a10e6438",
+    "b23526ea030a08b2",
+    "ca590abf7f66ddad",
+    "d049eb8ab4592d9e",
+    "d18aa7ecef60ad24",
+    "d444e415360d9c54",
+    "d516dbecbf6a8cb4",
+    "e5512b90384f5d5c",
+}
+ANON_CASES = ("content-creator-software", "online-course-business", "restaurant-in-europe",
+              "shipping-service-business")
+
+
+def _text_files():
+    for root, _dirs, names in os.walk(SITE):
+        for n in names:
+            if n.endswith((".html", ".txt", ".json", ".xml", ".js", ".css", ".svg", ".webmanifest")):
+                yield os.path.join(root, n)
+
+
+def test_no_withheld_client_word_anywhere_on_the_site():
+    import hashlib
+
+    def h(w):
+        return hashlib.sha256(w.encode("utf-8")).hexdigest()[:16]
+
+    hits = []
+    for f in _text_files():
+        words = re.findall(r"[^\W_]+", open(f, encoding="utf-8", errors="ignore").read().lower())
+        seen = set(words) | {a + " " + b for a, b in zip(words, words[1:])}
+        hits += [(os.path.relpath(f, SITE), w) for w in seen if h(w) in WITHHELD]
+        for part in os.path.relpath(f, SITE).lower().replace("\\", "/").split("/"):
+            for w in re.findall(r"[^\W_]+", part):
+                if h(w) in WITHHELD:
+                    hits.append((os.path.relpath(f, SITE), "path"))
+    assert not hits, hits
+
+
+@pytest.mark.parametrize("slug", ANON_CASES)
+def test_anonymous_case_pages_are_served_listed_and_linked(client, slug):
+    path = "/case-studies/%s/" % slug
+    assert client.get(path).status_code == 200
+    assert path in SITEMAP_PATHS
+    for page in ("case-studies/index.html", "index.html", "about/index.html"):
+        assert 'href="%s"' % path in open(os.path.join(SITE, page), encoding="utf-8").read(), page
+    html = open(os.path.join(SITE, "case-studies", slug, "index.html"), encoding="utf-8").read()
+    assert "\u2014" not in html and "\u2013" not in html
+    assert "<img" not in html.split("<main", 1)[1].split("</main>", 1)[0]
+
