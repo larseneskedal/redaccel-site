@@ -38,6 +38,7 @@
 ## Articles
 
 - [Blog](https://www.redaccel.com/blog/): Index of all articles, one sourced article a week on GEO and AI search.
+- [Schema markup for AI search, type by type](https://www.redaccel.com/blog/schema-markup-for-ai-search/): What the 2026 evidence says about Article, FAQPage, Organization and Product schema in AI answers, what sameAs does for entity resolution, and a testing routine that checks what engines actually read.
 - [AI search ranking factors, rated by evidence](https://www.redaccel.com/blog/ai-search-ranking-factors/): A myth-busting look at the factors said to decide which sources ChatGPT, Perplexity and Google AI choose. Each one gets an evidence tier, the study behind it and its sample size.
 - [Perplexity SEO: what actually transfers from Google](https://www.redaccel.com/blog/perplexity-seo/): Perplexity's citations overlap with Google's top 10 more than ChatGPT's do, but most of what it cites still sits outside it. This guide compares three overlap studies, shows Perplexity's source mix for November 2026 and lists the steps that matter.
 - [How to rank in ChatGPT (and why rank is the wrong word)](https://www.redaccel.com/blog/how-to-rank-in-chatgpt/): ChatGPT has no fixed ranking to climb. It rewrites the question, retrieves a shifting pool of pages and picks a few to cite. This guide explains that process with 2026 data and lists the levers you can actually pull.

@@ -300,7 +300,9 @@
         "sameAs and entity resolution",
         "testing"
       ],
-      "status": "queued"
+      "status": "published",
+      "published": "2026-12-08",
+      "url": "https://www.redaccel.com/blog/schema-markup-for-ai-search/"
     },
     {
       "slug": "measuring-ai-referral-traffic",

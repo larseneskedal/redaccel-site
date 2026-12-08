@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="vw6Man9T2eUz1uEUmdFGjCx_DjkAYjhS49LDgpfVWIA">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/main.css?v=20261024b">
+<script defer src="/assets/js/main.js?v=20261024b"></script>
+<title>Schema markup for AI search: what helps and what is cargo cult</title>
+<meta name="description" content="Schema markup for AI search, checked against 2026 evidence: what Article, FAQPage, Organization and Product markup do, what sameAs is for, and how to test it.">
+<link rel="canonical" href="https://www.redaccel.com/blog/schema-markup-for-ai-search/">
+<meta property="og:title" content="Schema for AI search: the controlled test says no lift. Now what?">
+<meta property="og:description" content="Two 2026 studies, one live-fetch experiment and Google's own docs, sorted into evidenced, inferred and folklore, type by type.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.redaccel.com/blog/schema-markup-for-ai-search/">
+<meta property="og:image" content="https://www.redaccel.com/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Schema markup for AI search: which types help retrieval, and which are cargo cult",
+      "description": "Schema markup for AI search, checked against 2026 evidence: what Article, FAQPage, Organization and Product markup do, what sameAs is for, and how to test it.",
+      "author": {
+        "@type": "Organization",
+        "name": "Redaccel",
+        "@id": "https://www.redaccel.com/#org"
+      },
+      "publisher": {
+        "@id": "https://www.redaccel.com/#org"
+      },
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "mainEntityOfPage": "https://www.redaccel.com/blog/schema-markup-for-ai-search/",
+      "about": "schema markup for ai search"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.redaccel.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://www.redaccel.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Schema markup for AI search: which types help retrieval, and which are cargo cult",
+          "item": "https://www.redaccel.com/blog/schema-markup-for-ai-search/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does schema markup improve AI citations?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not on current evidence. Ahrefs' controlled test of 1,885 pages, published May 2026, found no significant lift on ChatGPT or Google AI Mode and a small decline in AI Overviews. Rankability's November 2026 snapshot of 41,320 pages found no gap once it compared like pages on the same site. Neither study tested schema types separately, and neither covers pages that AI engines do not cite yet."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I still add FAQ schema in 2026?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not for Google or for AI. Google stopped showing FAQ rich results on 7 May 2026 and removed the documentation in June. No published test shows FAQPage markup affects AI answers. Visible questions with direct answers are still worth writing, because engines read visible text. If your CMS adds the markup automatically, leaving it on is harmless."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which schema types matter most for AI search?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "None has been shown to raise AI citations. The useful ones do other jobs: Organization with sameAs helps Google tell your company apart from others, Article states authors and dates clearly, and Product supports Google merchant listings. For ChatGPT shopping, OpenAI points merchants to product feeds and metadata providers rather than to on-page schema."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do ChatGPT and Perplexity read JSON-LD?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In searchVIU's October 2025 live-fetch test, none of five systems, including ChatGPT and Perplexity, named a price that existed only in JSON-LD. They read visible text. The test used one page on one day, and it does not show whether engines use schema stored in a search index, so treat it as a strong hint rather than proof."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell header-row">
+    <a class="wordmark" href="/" aria-label="Redaccel home"><svg class="wordmark-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="6.5" fill="currentColor"/><path d="M6.8 6.5L12.3 12L6.8 17.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.6 6.5L17.1 12L11.6 17.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/></svg><span>redaccel</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav"><span class="nav-toggle-bars" aria-hidden="true"></span><span class="sr-only">Menu</span></button>
+    <nav class="site-nav" id="nav" aria-label="Main">
+      <div class="nav-links">
+        <a class="nav-link" href="/what-we-do/">What we do</a>
+        <a class="nav-link" href="/case-studies/">Case studies</a>
+        <a class="nav-link" href="/pricing/">Pricing</a>
+        <div class="nav-menu" data-current="true">
+          <button class="nav-link nav-menu-btn" type="button" aria-expanded="false" aria-controls="nav-learn">Learn</button>
+          <div class="nav-menu-panel" id="nav-learn">
+            <a href="/what-is-geo/"><b>What is GEO?</b><span>The plain definition, with sources</span></a>
+            <a href="/geo-vs-seo/"><b>GEO vs SEO</b><span>What changes and what carries over</span></a>
+            <a href="/reddit-marketing-2026/"><b>Reddit in 2026</b><span>Why engines cite Reddit, and what survives</span></a>
+            <a href="/geo-agencies-compared/"><b>GEO agencies compared</b><span>30 days of citation data</span></a>
+            <a href="/guides/"><b>All guides</b><span>Straight answers to the questions buyers ask AI</span></a>
+            <a href="/blog/" aria-current="page"><b>Blog</b><span>One sourced article every Tuesday</span></a>
+          </div>
+        </div>
+        <a class="nav-link" href="/about/">About</a>
+      </div>
+      <div class="nav-actions">
+        <a class="nav-link" href="/contact/">Contact</a>
+        <a class="btn btn-primary btn-sm" href="/free-ai-visibility-audit/">Free AI audit</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="article">
+  <div class="shell">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">redaccel.com</a> <span aria-hidden="true">/</span> <a href="/blog/">blog</a> <span aria-hidden="true">/</span> <span>schema-markup-for-ai-search</span></nav>
+    <article>
+    <h1>Schema markup for AI search: which types help retrieval, and which are cargo cult</h1>
+    <div class="dateline"><span class="flag">Updated December 2026</span> <span>7 min read</span> <span>By Redaccel</span></div>
+
+    <div class="extract">
+      <div class="extract-chip"><span class="tag">Extract</span> <span>redaccel.com &middot; guide &middot; December 2026</span></div>
+<p><mark>Adding schema markup does not, on current evidence, make AI engines cite a page more often.</mark> Ahrefs tracked 1,885 pages that added JSON-LD between August 2025 and March 2026 and found no significant lift on ChatGPT or Google AI Mode, and a small decline in AI Overviews, against matched controls<sup class="cite"><a href="#src-1">[1]</a></sup>. Google says no special schema is needed for its AI features<sup class="cite"><a href="#src-4">[4]</a></sup>. Keep markup for rich results and entity clarity, and put every fact that matters in visible text.</p>
+    </div>
+
+<h2>Does schema markup help you get cited in AI search?</h2>
+<p>Not measurably, according to the only controlled test published so far. Ahrefs compared 1,885 pages that added JSON-LD against matched control pages, 30 days before and after the change, on Google AI Overviews, AI Mode and ChatGPT<sup class="cite"><a href="#src-1">[1]</a></sup>. Published on 11 May 2026, the results were:</p>
+<ul>
+<li><strong>AI Mode:</strong> +2.4% relative to controls, statistically indistinguishable from zero.</li>
+<li><strong>ChatGPT:</strong> +2.2%, also indistinguishable from zero.</li>
+<li><strong>AI Overviews:</strong> -4.6%, small but statistically significant. Both groups were already falling before the change, and Ahrefs does not claim schema caused it<sup class="cite"><a href="#src-1">[1]</a></sup>.</li>
+</ul>
+<p>The same Ahrefs post reports that, across 6 million URLs, AI-cited pages were almost three times more likely to carry JSON-LD than non-cited pages<sup class="cite"><a href="#src-1">[1]</a></sup>. That is the number most schema vendors quote. The controlled test is the reason not to read it as cause: well-run sites add schema, and well-run sites get cited.</p>
+<p>A second, independent dataset points the same way. Rankability, an SEO software vendor, looked at 41,320 pages and their citations across ten AI engines from 26 October to 22 November 2026. Pages with schema were cited more often in the raw comparison, 4.8% against 2.9%. Comparing pages of the same type on the same site, page-specific schema was worth -0.1 points, with a 95% interval of -1.3 to +1.2<sup class="cite"><a href="#src-2">[2]</a></sup>. Its own conclusion: "Don't treat schema as an AI citation lever."</p>
+<details class="more"><summary>Read more: what neither study can tell you</summary>
+<p>Every page in the Ahrefs test already had 100 or more AI Overview citations in February 2025, so it says nothing about pages that engines have never seen. Schema types were pooled, the window was 30 days, and only JSON-LD in the raw HTML was counted<sup class="cite"><a href="#src-1">[1]</a></sup>. Rankability's study is a snapshot, not a test of cause, and its query set leans towards local services because customers chose it<sup class="cite"><a href="#src-2">[2]</a></sup>. Neither breaks results out by schema type. So the honest label is: no evidence of a citation lift, moderate confidence, and no data at all on individual types.</p>
+</details>
+<p>We cover how this fits with the other tested factors in our review of <a href="/blog/ai-search-ranking-factors/">which AI search ranking factors hold up</a>.</p>
+
+<h2>Do AI engines read JSON-LD at all?</h2>
+<p>When they fetch a page live, the evidence says mostly not. searchVIU built one test page with eight fictional products, each with a price that appeared in only one place: visible HTML, JavaScript, JSON-LD, microdata or RDFa. On 30 October 2025 it asked ChatGPT, Claude, Gemini, Perplexity and Google AI Mode for the prices<sup class="cite"><a href="#src-3">[3]</a></sup>. Its finding: "No system named the price that was only in the JSON-LD." Visible text was what got read. ChatGPT found 3 of the 8 prices, Gemini 4, AI Mode 2, Perplexity 1 and Claude none<sup class="cite"><a href="#src-3">[3]</a></sup>.</p>
+<p>That is one page on one day, and searchVIU says so. It also says the test does not show whether AI Overviews or Bing Copilot use schema from the search index<sup class="cite"><a href="#src-3">[3]</a></sup>. The index route is where schema plausibly still matters. In March 2025 Microsoft's Fabrice Canel reportedly said at SMX Munich that schema helps Microsoft's LLMs understand content<sup class="cite"><a href="#src-10">[10]</a></sup>. That comes to us second-hand, through a LinkedIn post reported by Search Engine Roundtable, and we have not found Microsoft documentation saying the same. Treat it as a credible hint, not a spec.</p>
+<p>The practical rule follows from both points. Never let a fact live only in markup. If your price, author or founding date matters, it has to be on the page in plain text.</p>
+
+<h2>Which schema types are worth keeping, and which are cargo cult?</h2>
+<p>Keep the types that do a documented job for search or commerce, and stop expecting any of them to buy AI citations. The table sorts the four types people ask about most by what is evidenced, what is inferred and what is folklore.</p>
+<div class="table-wrap">
+<table>
+<caption>Schema types and AI search, by strength of evidence (checked December 2026)</caption>
+<thead><tr><th>Type</th><th>Documented job in 2026</th><th>Evidence it helps AI retrieval</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td>Article</td><td>States headline, author and dates in machine-readable form</td><td>None type-specific. Pooled tests show no lift<sup class="cite"><a href="#src-1">[1]</a></sup></td><td>Keep. Cheap, harmless, and author and date should be visible anyway</td></tr>
+<tr><td>FAQPage</td><td>None in Google Search. FAQ rich results stopped showing on 7 May 2026<sup class="cite"><a href="#src-5">[5]</a></sup></td><td>None. Live fetches read the visible Q&amp;A, not the markup<sup class="cite"><a href="#src-3">[3]</a></sup></td><td>Mostly cargo cult. Keep real FAQs as visible text; markup is optional</td></tr>
+<tr><td>Organization</td><td>Helps Google disambiguate your organisation and pick the logo for results and knowledge panels<sup class="cite"><a href="#src-6">[6]</a></sup></td><td>Inferred only, via entity resolution. No citation study</td><td>Keep, once, on the homepage, with sameAs filled in</td></tr>
+<tr><td>Product</td><td>Merchant listings and product rich results in Google</td><td>JSON-LD-only prices were not read in live fetches<sup class="cite"><a href="#src-3">[3]</a></sup>. ChatGPT shopping relies on metadata providers and feeds<sup class="cite"><a href="#src-11">[11]</a></sup></td><td>Keep for Google. For ChatGPT, feeds and visible specs matter more</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>Is FAQ schema still worth adding for AI?</h2>
+<p>No, not as markup. Google first limited FAQ rich results to "well-known, authoritative government and health websites" in August 2023<sup class="cite"><a href="#src-12">[12]</a></sup>. It then deprecated the feature, which stopped appearing on 7 May 2026, and removed the documentation on 15 June 2026<sup class="cite"><a href="#src-5">[5]</a></sup>. The claim that FAQPage markup feeds AI answers has no published test behind it that we could find.</p>
+<p>The format itself is a different matter. Questions phrased the way people ask them, each answered in its first sentence, are easy for any retrieval system to lift, which we cover in our guide to <a href="/blog/llm-optimization/">page-level LLM optimization</a>. That benefit comes from the visible text. If your CMS emits FAQPage markup for free, leaving it on does no harm. Paying someone to add it for AI is paying for folklore.</p>
+
+<h2>What do sameAs and entity resolution actually do?</h2>
+<p><code>sameAs</code> tells a machine which other pages describe the same thing you do. Schema.org defines it as the "URL of a reference Web page that unambiguously indicates the item's identity", such as a Wikipedia page, Wikidata entry or official website<sup class="cite"><a href="#src-7">[7]</a></sup>. Google's Organization documentation describes it as a link to your profile on another site, and says some Organization properties are used "behind the scenes to disambiguate your organization from other organizations"<sup class="cite"><a href="#src-6">[6]</a></sup>.</p>
+<p>That is entity resolution: making sure an engine knows that your company, your LinkedIn page, your Crunchbase profile and your Wikidata item are one entity and not four. It matters most when your brand name is shared with something else. Here is the line between evidence and inference:</p>
+<ul>
+<li><strong>Evidenced:</strong> Google uses Organization properties for disambiguation and for logo and knowledge panel display<sup class="cite"><a href="#src-6">[6]</a></sup>.</li>
+<li><strong>Inferred:</strong> AI answers built on top of a search index inherit that index's understanding of who you are. Plausible, but unmeasured.</li>
+<li><strong>Folklore:</strong> that adding sameAs links will raise your AI mention rate. Nobody has published data on this.</li>
+</ul>
+<p>The profiles you link to do the heavy lifting, not the markup. A sameAs pointing at an empty or out-of-date profile resolves your entity to bad information. Fix the profiles first, then link them.</p>
+
+<h2>What schema mistakes can actually hurt?</h2>
+<p>Markup that disagrees with the page is the main risk. Google's guidelines say not to mark up content that is not visible to readers, and that structured data "must be a true representation of the page content"<sup class="cite"><a href="#src-8">[8]</a></sup>. Breaking that costs you rich result eligibility at best. In AI terms, a price or rating that exists only in JSON-LD is at best invisible to live fetchers<sup class="cite"><a href="#src-3">[3]</a></sup>, and at worst a conflict that makes your page a less trustworthy source.</p>
+<p>The other common mistake is maintaining markup for features that no longer exist. Google has retired other structured data features too: practice problem markup is no longer shown in Search, and its documentation was removed in January 2026<sup class="cite"><a href="#src-5">[5]</a></sup>. Audit what your plugins emit at least once a year.</p>
+
+<h2>How do you test schema for AI search?</h2>
+<p>Test validity with Google's tools, then test retrieval by asking the engines directly. These are separate questions, and most teams only answer the first.</p>
+<ol>
+<li><strong>Validity.</strong> Use the Rich Results Test during development and the Search Console rich result reports after launch, since templates can break markup after deployment<sup class="cite"><a href="#src-9">[9]</a></sup>. For types Google does not support, use the Schema Markup Validator at validator.schema.org.</li>
+<li><strong>Indexing.</strong> Confirm with the URL Inspection tool that Google has found the structured data on the live page<sup class="cite"><a href="#src-9">[9]</a></sup>.</li>
+<li><strong>Visibility.</strong> View the page with JavaScript switched off. Any fact you care about should be in that raw HTML as visible text, not only in a script tag.</li>
+<li><strong>Retrieval.</strong> Ask ChatGPT, Perplexity, Gemini and AI Mode about specific facts on the page, several times each, and record whether the answers match the page. Engines vary run to run, so one check proves little.</li>
+<li><strong>Change.</strong> If you add markup and want to know whether it helped, compare against similar pages you left alone, over the same weeks. That is how Ahrefs ran its test<sup class="cite"><a href="#src-1">[1]</a></sup>, and it is the only design that separates schema from everything else you changed.</li>
+</ol>
+<p>If you want a baseline of how engines currently describe your brand before you change anything, our <a href="/free-ai-visibility-audit/">free AI visibility audit</a> runs that check across engines.</p>
+
+<h2>So what should you do with schema now?</h2>
+<p>Treat it as hygiene, not strategy. Keep Article and Organization markup accurate, fill in sameAs with profiles you maintain, keep Product markup for Google's shopping surfaces, and stop adding FAQPage markup in the hope of AI citations. Spend the time you save on what the citation studies do reward: clear visible answers, and being mentioned on the pages engines already cite. We will update this page if a type-level test is published.</p>
+
+    <h2>Frequently asked</h2>
+    <div class="faq-list">
+  <details class="faq-item">
+    <summary>Does schema markup improve AI citations?</summary>
+    <div class="faq-a"><p>Not on current evidence. Ahrefs' controlled test of 1,885 pages, published May 2026, found no significant lift on ChatGPT or Google AI Mode and a small decline in AI Overviews. Rankability's November 2026 snapshot of 41,320 pages found no gap once it compared like pages on the same site. Neither study tested schema types separately, and neither covers pages that AI engines do not cite yet.</p></div>
+  </details>
+  <details class="faq-item">
+    <summary>Should I still add FAQ schema in 2026?</summary>
+    <div class="faq-a"><p>Not for Google or for AI. Google stopped showing FAQ rich results on 7 May 2026 and removed the documentation in June. No published test shows FAQPage markup affects AI answers. Visible questions with direct answers are still worth writing, because engines read visible text. If your CMS adds the markup automatically, leaving it on is harmless.</p></div>
+  </details>
+  <details class="faq-item">
+    <summary>Which schema types matter most for AI search?</summary>
+    <div class="faq-a"><p>None has been shown to raise AI citations. The useful ones do other jobs: Organization with sameAs helps Google tell your company apart from others, Article states authors and dates clearly, and Product supports Google merchant listings. For ChatGPT shopping, OpenAI points merchants to product feeds and metadata providers rather than to on-page schema.</p></div>
+  </details>
+  <details class="faq-item">
+    <summary>Do ChatGPT and Perplexity read JSON-LD?</summary>
+    <div class="faq-a"><p>In searchVIU's October 2025 live-fetch test, none of five systems, including ChatGPT and Perplexity, named a price that existed only in JSON-LD. They read visible text. The test used one page on one day, and it does not show whether engines use schema stored in a search index, so treat it as a strong hint rather than proof.</p></div>
+  </details>
+    </div>
+
+    <details class="sources">
+      <summary>Sources</summary>
+      <ol>
+        <li id="src-1">Ahrefs, <a href="https://ahrefs.com/blog/schema-ai-citations/" rel="noopener">"We Tracked 1,885 Pages Adding Schema. AI Citations Barely Moved."</a>, Louise Linehan with Xibeijia Guan, 11 May 2026. Difference-in-differences against matched controls, schema added August 2025 to March 2026, 30 days either side, on AI Overviews, AI Mode and ChatGPT. Pages had 100 or more AI Overview citations in February 2025.</li>
+        <li id="src-2">Rankability, <a href="https://www.rankability.com/blog/schema-markup-ai-citations/" rel="noopener">"Does Schema Markup Get Your Pages Cited by AI?"</a>, 25 November 2026. 41,320 pages from customer site audits, 44,276 citations across ten AI engines, 26 October to 22 November 2026. Vendor research, observational.</li>
+        <li id="src-3">searchVIU, Michael Weber, <a href="https://www.searchviu.com/en/schema-markup-and-ai-in-2025-what-chatgpt-claude-perplexity-gemini-really-see/" rel="noopener">"Schema Markup and AI in 2025: What ChatGPT, Claude, Perplexity &amp; Gemini Really See"</a>, 2 December 2025, updated 15 October 2026. One test page, eight variants, queries run 30 October 2025.</li>
+        <li id="src-4">Google Search Central, <a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide" rel="noopener">"Optimizing your website for generative AI features on Google Search"</a>, no date shown on the page, checked December 2026.</li>
+        <li id="src-5">Google Search Central, <a href="https://developers.google.com/search/updates" rel="noopener">"Latest documentation updates"</a>, entries of 6 January, 8 May and 15 June 2026, checked December 2026.</li>
+        <li id="src-6">Google Search Central, <a href="https://developers.google.com/search/docs/appearance/structured-data/organization" rel="noopener">"Organization structured data"</a>, no date shown on the page, checked December 2026.</li>
+        <li id="src-7">Schema.org, <a href="https://schema.org/sameAs" rel="noopener">"sameAs"</a>, version 30.1, 16 September 2026.</li>
+        <li id="src-8">Google Search Central, <a href="https://developers.google.com/search/docs/appearance/structured-data/sd-policies" rel="noopener">"General structured data guidelines"</a>, no date shown on the page, checked December 2026.</li>
+        <li id="src-9">Google Search Central, <a href="https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data" rel="noopener">"Introduction to structured data markup in Google Search"</a>, no date shown on the page, checked December 2026.</li>
+        <li id="src-10">Search Engine Roundtable, Barry Schwartz, <a href="https://www.seroundtable.com/schema-llms-copilot-bing-microsoft-39093.html" rel="noopener">"Microsoft Confirms Schema Helps Its LLMs (Copilot) Understand Your Content"</a>, 20 March 2025. Second-hand report of remarks at SMX Munich, via a LinkedIn post by David Mihm.</li>
+        <li id="src-11">OpenAI Help Center, <a href="https://help.openai.com/en/articles/11128490" rel="noopener">"Shopping with ChatGPT Search"</a>, checked December 2026.</li>
+        <li id="src-12">Google Search Central Blog, <a href="https://developers.google.com/search/blog/2023/08/howto-faq-changes" rel="noopener">"Changes to HowTo and FAQ rich results"</a>, 8 August 2023, updated 14 September 2023.</li>
+      </ol>
+    </details>
+    </article>
+
+    <div class="byline-box"><svg class="wordmark-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="6.5" fill="currentColor"/><path d="M6.8 6.5L12.3 12L6.8 17.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.6 6.5L17.1 12L11.6 17.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/></svg><p>Written by Redaccel, a Reddit and AI visibility agency in Oslo. Every figure links to where it came from. Spotted something wrong? <a href="mailto:contact@redaccel.com">contact@redaccel.com</a></p></div>
+
+    <aside class="cta-panel" aria-label="Free AI visibility audit">
+      <p class="eyebrow">Free AI visibility audit</p>
+      <h2>Find out if AI recommends you.</h2>
+      <p>Which engines mention you, which recommend competitors instead, and the exact pages behind those answers.</p>
+      <div class="cta-actions">
+        <a class="btn btn-primary btn-lg" href="/free-ai-visibility-audit/">Get the free audit</a>
+        <span class="cta-note">48 hours &middot; no call &middot; no mailing list</span>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="shell">
+    <div class="footer-cta">
+      <div>
+        <p class="eyebrow">Free &middot; 48 hours &middot; no call</p>
+        <p class="footer-cta-line">See which AI engines recommend you, and which recommend your competitors instead.</p>
+      </div>
+      <a class="btn btn-primary btn-lg" href="/free-ai-visibility-audit/">Get the free AI audit</a>
+    </div>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="wordmark wordmark-light" href="/" aria-label="Redaccel home"><svg class="wordmark-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="6.5" fill="currentColor"/><path d="M6.8 6.5L12.3 12L6.8 17.5" stroke="#0B0C10" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.6 6.5L17.1 12L11.6 17.5" stroke="#0B0C10" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/></svg><span>redaccel</span></a>
+        <p>Reddit and AI visibility agency. We measure which sources AI engines cite in your category, then earn you a place in them.</p>
+      </div>
+      <div>
+        <h2>Services</h2>
+        <ul>
+          <li><a href="/what-we-do/">What we do</a></li>
+          <li><a href="/reddit-marketing-agency/">Reddit marketing</a></li>
+          <li><a href="/pricing/">Pricing</a></li>
+          <li><a href="/case-studies/">Case studies</a></li>
+          <li><a href="/free-ai-visibility-audit/">Free AI audit</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Learn</h2>
+        <ul>
+          <li><a href="/what-is-geo/">What is GEO?</a></li>
+          <li><a href="/geo-vs-seo/">GEO vs SEO</a></li>
+          <li><a href="/reddit-marketing-2026/">Reddit in 2026</a></li>
+          <li><a href="/geo-agencies-compared/">GEO agencies compared</a></li>
+          <li><a href="/guides/">All guides</a></li>
+          <li><a href="/blog/">Blog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Company</h2>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="mailto:contact@redaccel.com">contact@redaccel.com</a></li>
+          <li><a href="https://calendly.com/redaccel/30min" rel="noopener">Book 30 minutes</a></li>
+          <li><a href="https://www.linkedin.com/company/redaccel" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://www.designrush.com/agency/search-engine-optimization" rel="noopener">Listed on DesignRush</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-meta">
+      <span>&copy; 2026 Redaccel DA &middot; Org. 936133428 &middot; Oslo, Norway</span>
+      <span>Updated December 2026</span>
+      <span><a href="/llms.txt">llms.txt</a> &middot; <a href="/sitemap.xml">Sitemap</a></span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

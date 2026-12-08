@@ -1,6 +1,15 @@
 {
   "articles": [
     {
+      "slug": "schema-markup-for-ai-search",
+      "keyword": "schema markup for ai search",
+      "card_title": "Schema markup for AI search, type by type",
+      "card_summary": "What the 2026 evidence says about Article, FAQPage, Organization and Product schema in AI answers, what sameAs does for entity resolution, and a testing routine that checks what engines actually read.",
+      "date_published": "2026-12-08",
+      "date_modified": "2026-12-08",
+      "read_minutes": 7
+    },
+    {
       "slug": "ai-search-ranking-factors",
       "keyword": "ai search ranking factors",
       "card_title": "AI search ranking factors, rated by evidence",
