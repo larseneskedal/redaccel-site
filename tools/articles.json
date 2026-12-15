@@ -1,6 +1,15 @@
 {
   "articles": [
     {
+      "slug": "measuring-ai-referral-traffic",
+      "keyword": "ai referral traffic",
+      "card_title": "Measuring AI referral traffic in GA4",
+      "card_summary": "A copy-paste GA4 channel group and Looker Studio field for isolating AI referrals, the referrer strings each engine sends, and why the total still understates reality.",
+      "date_published": "2026-12-15",
+      "date_modified": "2026-12-15",
+      "read_minutes": 7
+    },
+    {
       "slug": "schema-markup-for-ai-search",
       "keyword": "schema markup for ai search",
       "card_title": "Schema markup for AI search, type by type",
