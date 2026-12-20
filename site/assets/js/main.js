@@ -61,6 +61,149 @@
     srcTag = window.sessionStorage.getItem('ra_src') || '';
   } catch (e) { srcTag = ''; }
 
+  /* ----- analytics: Google Analytics 4 with Consent Mode v2, only after a yes ----- */
+  // Nothing is loaded from Google and no cookie is set until the visitor accepts in the
+  // banner. While GA_ID is the placeholder, the banner never shows and no Google code runs.
+  // Google Ads reads the same tag through the Analytics link (conversions and audiences).
+  var GA_ID = 'G-YK5CE8CEZL';
+  var CONSENT_KEY = 'ra_consent';
+  var CONSENT_MS = 182 * 864e5; // the choice is kept about six months, then asked again
+  var gaOn = /^G-[A-Z0-9]{6,12}$/.test(GA_ID) && GA_ID !== 'G-XXXXXXXXXX';
+  var gaLoaded = false;
+  var consentNow = '';
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  try {
+    var savedChoice = JSON.parse(window.localStorage.getItem(CONSENT_KEY) || 'null');
+    if (savedChoice && (savedChoice.v === 'granted' || savedChoice.v === 'denied') &&
+        Date.now() - savedChoice.t < CONSENT_MS) consentNow = savedChoice.v;
+  } catch (e) { consentNow = ''; }
+  var consentAll = function (v) {
+    return { ad_storage: v, ad_user_data: v, ad_personalization: v, analytics_storage: v };
+  };
+  var loadGa = function () {
+    if (gaLoaded || !gaOn) return;
+    gaLoaded = true;
+    gtag('consent', 'update', consentAll('granted'));
+    var gs = document.createElement('script');
+    gs.async = true;
+    gs.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(gs);
+    gtag('js', new Date());
+    gtag('config', GA_ID);
+  };
+  var dropGaCookies = function () {
+    var host = window.location.hostname;
+    var domains = ['', host, '.' + host, '.' + host.split('.').slice(-2).join('.')];
+    document.cookie.split(';').forEach(function (c) {
+      var name = c.split('=')[0].trim();
+      if (!/^(_ga|_gid|_gcl_)/.test(name)) return;
+      domains.forEach(function (d) {
+        document.cookie = name + '=; Max-Age=0; path=/' + (d ? '; domain=' + d : '');
+      });
+    });
+  };
+  var track = function (name, params) {
+    if (gaLoaded && consentNow === 'granted') gtag('event', name, params || {});
+  };
+  var consentBox = null;
+  var setConsent = function (v) {
+    consentNow = v;
+    try { window.localStorage.setItem(CONSENT_KEY, JSON.stringify({ v: v, t: Date.now() })); } catch (e) { /* private mode */ }
+    if (v === 'granted') {
+      loadGa();
+      if (gaLoaded) gtag('consent', 'update', consentAll('granted'));
+    } else {
+      if (gaLoaded) gtag('consent', 'update', consentAll('denied'));
+      dropGaCookies();
+    }
+    if (consentBox) consentBox.hidden = true;
+  };
+  var showConsent = function () {
+    if (!consentBox) {
+      consentBox = document.createElement('div');
+      consentBox.className = 'consent';
+      consentBox.setAttribute('role', 'region');
+      consentBox.setAttribute('aria-label', 'Cookie choice');
+      var cp = document.createElement('p');
+      cp.innerHTML = 'May we use Google cookies to count visits, measure our ads and show our ads to past visitors? ' +
+        'Nothing is set unless you accept, and the site works the same either way. ' +
+        '<a href="/privacy/#cookies">What this means</a>';
+      var acts = document.createElement('div');
+      acts.className = 'consent-actions';
+      [['denied', 'No thanks'], ['granted', 'Accept']].forEach(function (b) {
+        var cb = document.createElement('button');
+        cb.type = 'button';
+        cb.className = 'btn btn-secondary btn-sm';
+        cb.setAttribute('data-consent', b[0]);
+        cb.textContent = b[1];
+        cb.addEventListener('click', function () { setConsent(b[0]); });
+        acts.appendChild(cb);
+      });
+      consentBox.appendChild(cp);
+      consentBox.appendChild(acts);
+      document.body.appendChild(consentBox);
+    }
+    consentBox.hidden = false;
+  };
+  if (gaOn) {
+    gtag('consent', 'default', consentAll('denied'));
+    if (consentNow === 'granted') loadGa();
+    else if (!consentNow) showConsent();
+    document.querySelectorAll('[data-consent-open]').forEach(function (a) {
+      a.addEventListener('click', function (e) { e.preventDefault(); showConsent(); });
+    });
+    // A plain link to Calendly opens Calendly's own site, where a booking cannot be seen
+    // from here. The click is kept as intent only, not as a booked call.
+    document.querySelectorAll('a[href^="https://calendly.com/"]').forEach(function (a) {
+      a.addEventListener('click', function () { track('calendly_click', { link_url: a.href }); });
+    });
+  }
+
+  /* ----- after an audit request: an optional call time, booked inside the page ----- */
+  // Calendly tells the page about a booking with a postMessage from calendly.com. That is
+  // the only booking this site can see, so it is the "call booked" conversion.
+  var CALL_URL = 'https://calendly.com/redaccel/ai-visibility-audit-walkthrough';
+  var callListening = false;
+  var showCallStep = function (afterEl, email) {
+    if (!afterEl || document.querySelector('.call-step')) return;
+    var box = document.createElement('div');
+    box.className = 'call-step';
+    var t = document.createElement('p');
+    t.className = 'call-step-title';
+    t.textContent = 'Want to go through the audit together?';
+    var p = document.createElement('p');
+    p.textContent = 'Optional. Pick a time two or more days out and we walk you through the findings on a short call. ' +
+      'Skip it and the audit still arrives by email.';
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'btn btn-secondary';
+    b.textContent = 'Show open times';
+    b.addEventListener('click', function () {
+      b.hidden = true;
+      if (!callListening) {
+        callListening = true;
+        window.addEventListener('message', function (e) {
+          if (e.origin !== 'https://calendly.com' || !e.data || e.data.event !== 'calendly.event_scheduled') return;
+          track('call_booked', { booked_from: 'audit_form' });
+        });
+      }
+      var q = '?embed_domain=' + encodeURIComponent(window.location.host) + '&embed_type=Inline';
+      if (email) q += '&email=' + encodeURIComponent(email);
+      var f = document.createElement('iframe');
+      f.src = CALL_URL + q;
+      f.title = 'Pick a time for the audit walkthrough';
+      box.appendChild(f);
+      track('call_times_opened', { booked_from: 'audit_form' });
+    });
+    box.appendChild(t);
+    box.appendChild(p);
+    box.appendChild(b);
+    afterEl.parentNode.insertBefore(box, afterEl.nextSibling);
+    var card = afterEl.closest('.form-card');
+    if (card) card.classList.add('is-done');
+  };
+
   /* ----- mobile nav ----- */
   var toggle = document.querySelector('.nav-toggle');
   var nav = document.querySelector('.site-nav');
@@ -260,6 +403,8 @@
           status.className = 'form-status ok';
           status.textContent = 'Received. Your audit will be in your inbox within 48 hours.';
           btn.textContent = 'Request sent';
+          track('audit_request', { form_name: 'free_audit', source_tag: data.source || '' });
+          showCallStep(form, data.email || '');
         })
         .catch(function () {
           status.className = 'form-status err';

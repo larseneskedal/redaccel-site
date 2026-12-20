@@ -29,7 +29,7 @@ TAIL_ITEMS = [
 
 # Head assets every page carries, right after the viewport meta. Bump ASSET_VERSION
 # whenever main.css or main.js changes so Cloudflare and browsers fetch the new file.
-ASSET_VERSION = "20261024b"
+ASSET_VERSION = "20261220a"
 HEAD_ASSETS = """<meta name="google-site-verification" content="vw6Man9T2eUz1uEUmdFGjCx_DjkAYjhS49LDgpfVWIA">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
@@ -139,7 +139,7 @@ FOOTER = """<footer class="site-footer">
     <div class="footer-meta">
       <span>&copy; 2026 Redaccel DA &middot; Org. 936133428 &middot; Oslo, Norway</span>
       <span>Updated {updated}</span>
-      <span><a href="/llms.txt">llms.txt</a> &middot; <a href="/sitemap.xml">Sitemap</a></span>
+      <span><a href="/privacy/">Privacy</a> &middot; <a href="/privacy/#cookies" data-consent-open>Cookie settings</a> &middot; <a href="/llms.txt">llms.txt</a> &middot; <a href="/sitemap.xml">Sitemap</a></span>
     </div>
   </div>
 </footer>"""
