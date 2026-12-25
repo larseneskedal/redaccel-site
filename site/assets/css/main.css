@@ -786,3 +786,8 @@ main.article .search-results li { margin-top: 0; padding-left: 1.25rem; }
 .call-step p:not(.call-step-title) { margin: .35rem 0 .9rem; font-size: .9375rem; color: var(--muted); }
 .call-step iframe { display: block; width: 100%; height: 720px; margin-top: .5rem; border: 0; border-radius: var(--r); }
 @media (min-width: 1024px) { .audit-layout .form-card.is-done { position: static; } }
+
+/* What clients say (front page) */
+.quote { display: flex; flex-direction: column; gap: 1.25rem; margin: 0; }
+.quote blockquote { margin: 0; font-size: 1.1875rem; line-height: 1.45; letter-spacing: -.012em; color: var(--ink); text-wrap: pretty; }
+.quote figcaption { margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .875rem; color: var(--muted); }
