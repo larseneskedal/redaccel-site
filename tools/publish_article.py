@@ -402,8 +402,43 @@ def mark_queue_done(a):
     write(QUEUE_PATH, json.dumps(queue, indent=2, ensure_ascii=False) + "\n")
 
 
+# Inside a git hook these point at the repo being pushed, not at ROOT.
+GIT_ENV = {k: v for k, v in os.environ.items()
+           if k not in ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_PREFIX")}
+
+
 def git(*args):
-    return subprocess.call(["git", "-C", ROOT] + list(args))
+    return subprocess.call(["git", "-C", ROOT] + list(args), env=GIT_ENV)
+
+
+def changed_files():
+    """Every file git sees as changed or new, as paths from the repo root."""
+    found = set()
+    for cmd in (["diff", "--name-only", "-z", "HEAD"],
+                ["ls-files", "--others", "--exclude-standard", "-z"]):
+        raw = subprocess.check_output(["git", "-C", ROOT] + cmd, env=GIT_ENV)
+        found.update(x for x in raw.decode("utf-8").split("\0") if x)
+    return found
+
+
+def commit(a, path, before):
+    """Commit what this run made, and only that. `before` is what was open when it started."""
+    # the files this script writes itself
+    made = {os.path.relpath(path, ROOT), "site/blog/%s/index.html" % a["slug"], "site/blog/index.html",
+            "site/llms.txt", "site/search-index.json", "tools/articles.json", "tools/topic_queue.json"}
+    now = changed_files()
+    files = sorted(f for f in now if f in made or f.startswith("site/sitemap")
+                   # schema_sync also completes any page that went live without its schema block.
+                   # That page was clean before this run, so the change is ours: left out, it
+                   # would stop every run after this one.
+                   or (f not in before and f.startswith("site/") and f.endswith(".html")))
+    if not files:
+        print("nothing changed, nothing to commit")
+        return 0
+    if git("add", "--", *files) or git("commit", "-m", "Publish: %s" % a["card_title"], "--", *files):
+        print("NOT COMMITTED: git refused, the files are still open in the tree")
+        return 1
+    return 0
 
 
 # --------------------------------------------------------------------------
@@ -452,6 +487,7 @@ def main(argv):
         print("... [%d chars] ..." % len(page))
         return 0
 
+    before = changed_files() if "--no-git" not in flags else set()
     write(os.path.join(SITE_DIR, "blog", a["slug"], "index.html"), page)
     write(os.path.join(SITE_DIR, "blog", "index.html"), hub)
     write(INDEX_PATH, json.dumps(index, indent=2, ensure_ascii=False) + "\n")
@@ -459,14 +495,10 @@ def main(argv):
     update_llms(index["articles"])
     mark_queue_done(a)
 
+    if "--no-git" not in flags and commit(a, path, before):
+        return 1
     print("published: /blog/%s/  (%d words, %d min)"
           % (a["slug"], len(strip_tags(a["body_html"]).split()), a["read_minutes"]))
-
-    if "--no-git" not in flags:
-        # only this article's files, never whatever else is lying in the tree
-        git("add", "--", os.path.relpath(path, ROOT), "site/blog", "site/sitemap.xml", "site/sitemap-*.xml", "site/search-index.json",
-            "site/llms.txt", "tools/articles.json", "tools/topic_queue.json")
-        git("commit", "-m", "Publish: %s" % a["card_title"])
     return 0
 
 
