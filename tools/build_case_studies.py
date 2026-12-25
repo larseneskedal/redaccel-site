@@ -45,8 +45,7 @@ def footer(updated="September 2026"):
 
 DEC = {"published": "2026-12-03", "modified": "2026-12-03", "updated": "December 2026"}
 FINE_OLD = ("Numbers are the client's own campaign report figures at the end of the period stated. Reddit views are "
-            "the totals shown on the posts. Google positions were checked from a logged-out US browser at the time. "
-            "References available on request through <a href=\"/contact/\">contact</a>.")
+            "the totals shown on the posts. Google positions were checked from a logged-out US browser at the time.")
 
 CASES = [
     {
