@@ -29,7 +29,7 @@ TAIL_ITEMS = [
 
 # Head assets every page carries, right after the viewport meta. Bump ASSET_VERSION
 # whenever main.css or main.js changes so Cloudflare and browsers fetch the new file.
-ASSET_VERSION = "20261220a"
+ASSET_VERSION = "20261225a"
 HEAD_ASSETS = """<meta name="google-site-verification" content="vw6Man9T2eUz1uEUmdFGjCx_DjkAYjhS49LDgpfVWIA">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">

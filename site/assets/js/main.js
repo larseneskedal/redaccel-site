@@ -375,8 +375,6 @@
     var label = btn.textContent;
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      btn.disabled = true;
-      btn.textContent = 'Sending…';
       var data = {};
       new FormData(form).forEach(function (v, k) { data[k] = v; });
       if (SRC_RE.test(srcTag)) data.source = srcTag;
@@ -392,6 +390,9 @@
         web.value = norm;
         data.website = norm;
       }
+      // Only now: a website we cannot read must leave the button ready for another try.
+      btn.disabled = true;
+      btn.textContent = 'Sending…';
       fetch(form.getAttribute('data-endpoint'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
