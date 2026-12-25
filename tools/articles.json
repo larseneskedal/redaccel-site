@@ -1,6 +1,15 @@
 {
   "articles": [
     {
+      "slug": "entity-seo-for-ai",
+      "keyword": "entity seo",
+      "card_title": "Entity SEO: making your brand resolvable",
+      "card_summary": "How AI engines tell your brand from its namesakes, why most companies do not qualify for Wikipedia, what Wikidata accepts, and how to fix names, addresses and sameAs links in the right order.",
+      "date_published": "2026-12-25",
+      "date_modified": "2026-12-25",
+      "read_minutes": 8
+    },
+    {
       "slug": "measuring-ai-referral-traffic",
       "keyword": "ai referral traffic",
       "card_title": "Measuring AI referral traffic in GA4",

@@ -22,7 +22,7 @@
 - [Why doesn't ChatGPT recommend my company?](https://www.redaccel.com/why-chatgpt-doesnt-recommend-you/): The five causes, how to check which one is yours in an hour, and what actually moves an AI recommendation.
 - [What sources does ChatGPT cite for product recommendations?](https://www.redaccel.com/what-chatgpt-cites/): The page types behind AI buying answers, with counts from our own tracking, and why the mix differs by engine.
 - [GEO agency vs doing GEO in house: is it worth hiring one?](https://www.redaccel.com/geo-agency-vs-in-house/): What each route costs, what each is good at, and the three cases where you should not hire anyone. Written by an agency, bias declared.
-- [How long does it take to improve AI search visibility?](https://www.redaccel.com/how-long-does-geo-take/): Usually 6 to 10 weeks to measurable movement. Redaccel's timeline by phase, how many days each engine took to first cite its new pages, and what a realistic month-three report looks like.
+- [How long does it take to improve AI search visibility?](https://www.redaccel.com/how-long-does-geo-take/): Usually 6 to 10 weeks to measurable movement, with first citations in as little as 3 days. Redaccel's timeline week by week, by starting point and by engine, with what its own campaigns moved and how long each took.
 - [How do I get my brand into the Reddit threads that ChatGPT cites?](https://www.redaccel.com/reddit-threads-chatgpt-cites/): Find the specific threads the engines cite, earn the right to comment, write what a moderator leaves up, and check it logged out.
 - [Reddit marketing agency](https://www.redaccel.com/reddit-marketing-agency/): Earned, disclosed presence in the threads AI engines cite, verified logged out, reported as share of voice. What we do, what we refuse, and the results.
 - [GEO agency for SaaS companies](https://www.redaccel.com/geo-agency-for-saas/): Directory profiles, best-of lists, alternatives pages and the SaaS subreddits: the pages that decide software answers, and how we work them.
@@ -38,6 +38,7 @@
 ## Articles
 
 - [Blog](https://www.redaccel.com/blog/): Index of all articles, one sourced article a week on GEO and AI search.
+- [Entity SEO: making your brand resolvable](https://www.redaccel.com/blog/entity-seo-for-ai/): How AI engines tell your brand from its namesakes, why most companies do not qualify for Wikipedia, what Wikidata accepts, and how to fix names, addresses and sameAs links in the right order.
 - [Measuring AI referral traffic in GA4](https://www.redaccel.com/blog/measuring-ai-referral-traffic/): A copy-paste GA4 channel group and Looker Studio field for isolating AI referrals, the referrer strings each engine sends, and why the total still understates reality.
 - [Schema markup for AI search, type by type](https://www.redaccel.com/blog/schema-markup-for-ai-search/): What the 2026 evidence says about Article, FAQPage, Organization and Product schema in AI answers, what sameAs does for entity resolution, and a testing routine that checks what engines actually read.
 - [AI search ranking factors, rated by evidence](https://www.redaccel.com/blog/ai-search-ranking-factors/): A myth-busting look at the factors said to decide which sources ChatGPT, Perplexity and Google AI choose. Each one gets an evidence tier, the study behind it and its sample size.

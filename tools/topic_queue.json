@@ -344,7 +344,9 @@
         "consistent NAP and sameAs",
         "how engines disambiguate"
       ],
-      "status": "queued"
+      "status": "published",
+      "published": "2026-12-25",
+      "url": "https://www.redaccel.com/blog/entity-seo-for-ai/"
     },
     {
       "slug": "geo-strategy-first-90-days",
