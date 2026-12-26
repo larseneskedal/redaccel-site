@@ -8,11 +8,14 @@ import re
 import hmac
 import json
 import smtplib
+import threading
+import time
 from datetime import datetime, timezone
 import requests
 from typing import Optional
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
+from email.utils import formataddr
 from jinja2 import TemplateNotFound
 from dotenv import load_dotenv
 
@@ -314,12 +317,15 @@ def audit_request():
     subject = f"Audit request: {brand} ({category})"
     if probe == "dry":
         build_message(email, subject, body)
+        build_confirmation(email)
         if not _mail_config()["password"]:
             return jsonify({"error": "Email delivery not configured"}), 503
         return jsonify({"ok": True, "probe": "dry"})
     if probe == "send":
         subject = "[TEST] " + subject
     ok, error = send_email(email, subject, body)
+    if ok and not probe and not (_random_letters(brand) and _random_letters(category)):
+        _in_background(send_confirmation, email)
     if as_form and not probe:
         return _form_result_page(200 if ok else 503)
     if not ok:
@@ -355,12 +361,104 @@ def build_message(reply_to_email: str, subject: str, email_body: str) -> MIMEMul
     return msg
 
 
+SMTP_TIMEOUT_S = 20  # for each step: a mail server that says nothing fails before gunicorn stops the request at 30 s
+
+
+def _deliver(msg, sender: str, recipient: str, cfg: dict) -> None:
+    """Hand one mail to the mail server; raises when the server does not take it."""
+    if cfg["port"] == 465:
+        server = smtplib.SMTP_SSL(cfg["server"], cfg["port"], timeout=SMTP_TIMEOUT_S)
+    else:
+        server = smtplib.SMTP(cfg["server"], cfg["port"], timeout=SMTP_TIMEOUT_S)
+        server.starttls()
+    server.login(cfg["username"], cfg["password"])
+    server.sendmail(sender, recipient, msg.as_string())
+    try:
+        server.quit()
+    except (OSError, smtplib.SMTPException):
+        pass  # the server took the mail; how the goodbye went does not matter
+
+
+# The mail the person who asked gets right after the form (26 Dec 2026). Nothing a visitor typed
+# goes into it, so nobody can use the form to send words of their own to a stranger.
+CONFIRMATION_SUBJECT = "We have your audit request"
+CONFIRMATION_TEXT = """Hi,
+
+Thanks for asking for a free AI visibility audit. We have your request, and the audit will be in your inbox within 48 hours.
+
+It shows which AI engines mention you, which mention your competitors instead, and the exact pages those answers come from.
+
+If you want to add anything, just reply to this mail.
+
+Johan
+Co-founder, Redaccel
+redaccel.com
+"""
+CONFIRM_AGAIN_S = 24 * 3600   # one per address a day, however many brands somebody sends in
+CONFIRM_MAX_AN_HOUR = 20      # a robot on the form must not turn into a mail cannon
+CONFIRM_MAX_A_DAY = 40        # a normal month has about 20 requests
+ADDRESS = re.compile(r"[a-z0-9._%+'-]{1,64}@([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,24}", re.I)
+_confirmed: dict = {}         # mailbox -> when we tried, in this process only (a restart starts at zero)
+_confirm_lock = threading.Lock()
+
+
+def _random_letters(text: str) -> bool:
+    """One word of 10 or more letters whose capitals start in the middle three times or more
+    (GgLgonpKAgzDkyNZB), the way the form's robots fill it in. The address beside it is often a stranger's."""
+    return bool(re.fullmatch(r"[A-Za-z]{10,}", text)) and len(re.findall(r"[a-z][A-Z]", text)) >= 3
+
+
+def _in_background(work, *args) -> None:
+    """After the lead mail is out: the visitor never waits for this and never sees it fail."""
+    threading.Thread(target=work, args=args).start()
+
+
+def _mailbox(address: str) -> str:
+    """kari+a@x.com, k.ari@x.com and Kari@x.com can all be one person's mailbox: count them as one."""
+    name, _, domain = address.lower().rpartition("@")
+    return name.split("+")[0].replace(".", "") + "@" + domain
+
+
+def build_confirmation(to: str) -> MIMEText:
+    msg = MIMEText(CONFIRMATION_TEXT, "plain")
+    msg["From"] = formataddr(("Redaccel", _mail_config()["sender"]))
+    msg["To"] = to
+    msg["Subject"] = CONFIRMATION_SUBJECT
+    msg["Auto-Submitted"] = "auto-replied"  # an out-of-office must not answer it
+    return msg
+
+
+def send_confirmation(to: str) -> str:
+    """Send it, or say why not. The outcome goes to the log beside AUDIT_SUBMISSION, where the mini reads both."""
+    now, key = time.time(), _mailbox(to)
+    with _confirm_lock:
+        for old in [a for a, t in _confirmed.items() if now - t > CONFIRM_AGAIN_S]:
+            del _confirmed[old]
+        if not ADDRESS.fullmatch(to):
+            outcome = "not sent: address not readable"
+        elif key in _confirmed:
+            outcome = "not sent: had one within a day"
+        elif sum(now - t < 3600 for t in _confirmed.values()) >= CONFIRM_MAX_AN_HOUR:
+            outcome = "not sent: too many this hour"
+        elif len(_confirmed) >= CONFIRM_MAX_A_DAY:
+            outcome = "not sent: too many today"
+        else:
+            _confirmed[key], outcome = now, ""  # a try counts, sent or not: a server can take the mail and then hang up
+    if not outcome:
+        try:
+            cfg = _mail_config()
+            _deliver(build_confirmation(to), cfg["sender"], to, cfg)
+            outcome = "sent"
+        except Exception as e:
+            outcome = "failed: " + type(e).__name__
+    print("AUDIT_CONFIRMATION " + json.dumps({"email": to[:300], "outcome": outcome}), flush=True)
+    return outcome
+
+
 def send_email(reply_to_email: str, subject: str, email_body: str):
     """Send email using SMTP."""
     try:
         cfg = _mail_config()
-        smtp_server = cfg["server"]
-        smtp_port = cfg["port"]
         smtp_username = cfg["username"]
         smtp_password = cfg["password"]
         sender_email = cfg["sender"]
@@ -374,24 +472,7 @@ def send_email(reply_to_email: str, subject: str, email_body: str):
 
         msg = build_message(reply_to_email, subject, email_body)
 
-        # Connect to server and send email
-        if smtp_port == 465:
-            # SSL connection
-            server = smtplib.SMTP_SSL(smtp_server, smtp_port)
-        else:
-            # TLS connection
-            server = smtplib.SMTP(smtp_server, smtp_port)
-            server.starttls()
-        
-        # Login if credentials are provided
-        if smtp_username and smtp_password:
-            server.login(smtp_username, smtp_password)
-        
-        # Send email
-        text = msg.as_string()
-        server.sendmail(sender_email, recipient_email, text)
-        server.quit()
-        
+        _deliver(msg, sender_email, recipient_email, cfg)
         return True, None
         
     except Exception as e:

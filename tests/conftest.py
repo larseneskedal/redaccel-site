@@ -78,4 +78,6 @@ def smtp(monkeypatch):
     FakeSMTP.fail_with = None
     monkeypatch.setattr(redaccel_app.smtplib, "SMTP_SSL", FakeSMTP)
     monkeypatch.setattr(redaccel_app.smtplib, "SMTP", FakeSMTP)
+    monkeypatch.setattr(redaccel_app, "_in_background", lambda work, *args: work(*args))
+    redaccel_app._confirmed.clear()
     return FakeSMTP

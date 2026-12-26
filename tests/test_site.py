@@ -9,7 +9,9 @@ import glob
 import json
 import os
 import re
+import threading
 import xml.etree.ElementTree as ET
+from email import message_from_string
 from urllib.parse import urlparse
 
 import pytest
@@ -189,11 +191,15 @@ VALID = {
 }
 
 
+def _to_us(smtp):
+    return [m for m in smtp.sent if m["to"] == "contact@redaccel.com"]
+
+
 def test_audit_valid_submission_sends_one_mail(client, smtp):
     r = client.post("/api/audit", json=VALID)
     assert r.status_code == 200, r.data
     assert r.get_json() == {"ok": True}
-    assert len(smtp.sent) == 1
+    assert len(_to_us(smtp)) == 1
     mail = smtp.sent[0]
     assert mail["to"] == "contact@redaccel.com"
     assert "Subject: Audit request: Pearle (Plant-based caviar)" in mail["text"]
@@ -254,7 +260,8 @@ def test_audit_plain_form_post_sends_one_mail_and_shows_a_page(client, smtp, enc
     assert "<title>Request received | Redaccel</title>" in html
     assert "within 48 hours" in html and 'class="site-header"' in html
     assert "This page does not exist" not in html
-    assert len(smtp.sent) == 1
+    assert len(_to_us(smtp)) == 1
+    assert [m["to"] for m in smtp.sent][1:] == ["ash@example.com"]  # the confirmation, here too
     assert "Subject: Audit request: Pearle (Plant-based caviar)" in smtp.sent[0]["text"]
     assert "Reply-To: ash@example.com" in smtp.sent[0]["text"]
 
@@ -373,7 +380,7 @@ def test_probe_send_marks_the_subject_test(client, smtp, probe_secret):
 def test_wrong_probe_secret_is_a_normal_submission(client, smtp, probe_secret, header):
     r = client.post("/api/audit", json=VALID, headers={"X-Redaccel-Probe": header})
     assert r.get_json() == {"ok": True}
-    assert len(smtp.sent) == 1
+    assert len(_to_us(smtp)) == 1
     assert "[TEST]" not in smtp.sent[0]["text"]
 
 
@@ -381,7 +388,176 @@ def test_probe_is_off_when_no_secret_is_configured(client, smtp, monkeypatch):
     monkeypatch.delenv("PROBE_SECRET", raising=False)
     r = client.post("/api/audit", json=VALID, headers={"X-Redaccel-Probe": ""})
     assert r.get_json() == {"ok": True}
-    assert len(smtp.sent) == 1
+    assert len(_to_us(smtp)) == 1
+
+
+# ---------------------------------------------------------------------------
+# The confirmation mail to the person who asked (26 Dec 2026)
+# ---------------------------------------------------------------------------
+
+def _confirmations(smtp):
+    return [m for m in smtp.sent if m["to"] != "contact@redaccel.com"]
+
+
+def _confirmation_log(capsys):
+    return [json.loads(line.split(" ", 1)[1])["outcome"] for line in capsys.readouterr().out.splitlines()
+            if line.startswith("AUDIT_CONFIRMATION ")]
+
+
+def test_confirmation_goes_to_the_person_after_our_own_mail(client, smtp, capsys):
+    assert client.post("/api/audit", json=VALID).status_code == 200
+    assert [m["to"] for m in smtp.sent] == ["contact@redaccel.com", "ash@example.com"]
+    mail = message_from_string(smtp.sent[1]["text"])
+    assert smtp.sent[1]["from"] == "contact@redaccel.com"
+    assert mail["From"] == "Redaccel <contact@redaccel.com>" and mail["To"] == "ash@example.com"
+    assert mail["Subject"] == redaccel_app.CONFIRMATION_SUBJECT
+    assert mail["Auto-Submitted"] == "auto-replied" and mail["Bcc"] is None
+    assert "within 48 hours" in mail.get_payload(decode=True).decode()
+    assert _confirmation_log(capsys) == ["sent"]
+
+
+def test_confirmation_carries_nothing_a_visitor_typed(client, smtp):
+    client.post("/api/audit", json={**VALID, "brand": "BUY-NOW cheap pills", "category": "click evil.example",
+                                    "competitors": "http://evil.example", "website": "evil.example"})
+    text = _confirmations(smtp)[0]["text"]
+    assert "BUY-NOW" not in text and "evil.example" not in text
+
+
+def test_confirmation_words_follow_the_house_rules():
+    words = redaccel_app.CONFIRMATION_SUBJECT + redaccel_app.CONFIRMATION_TEXT
+    assert words.isascii()  # no long dashes, no curly quotes
+    assert "Larsen" not in words and "stuff" not in words
+
+
+def test_no_page_says_we_send_no_automatic_mail():
+    """The confirmation is one, so the two go live together and come off together."""
+    files = [f for f in glob.glob(os.path.join(ROOT, "**", "*.*"), recursive=True)
+             if f.endswith((".html", ".json", ".txt", ".js")) and os.sep + "node_modules" + os.sep not in f]
+    assert len(files) > 100
+    for f in files:
+        text = open(f, encoding="utf-8", errors="replace").read()
+        assert not re.search(r"auto-?\s?respond|no automat\w+ (e-?mail|mail|repl|messag)", text, re.I), f
+
+
+@pytest.mark.parametrize("email", [
+    "a@b", "a b@example.com", "a@example.com, c@example.com", "a@example.com\nBcc: c@example.com", "<a@example.com>",
+    "a@example.com;c@example.com", "@example.com", "a@@example.com", "a@-example.com",
+])
+def test_no_confirmation_to_an_address_we_cannot_read(client, smtp, capsys, email):
+    client.post("/api/audit", json={**VALID, "email": email})
+    assert _confirmations(smtp) == []
+    assert _confirmation_log(capsys) in (["not sent: address not readable"], [])  # [] when our own mail failed too
+
+
+@pytest.mark.parametrize("email", ["o'neil@example.com", "first.last+audit@mail.example.co.uk", "A_B%c@ex-ample.io"])
+def test_normal_addresses_get_one(client, smtp, email):
+    client.post("/api/audit", json={**VALID, "email": email})
+    assert [m["to"] for m in _confirmations(smtp)] == [email]
+
+
+def test_ten_brands_from_one_address_give_one_confirmation_and_ten_mails_to_us(client, smtp, capsys):
+    for n in range(10):
+        client.post("/api/audit", json={**VALID, "brand": "Brand %d" % n, "email": "Ash@Example.com" if n else VALID["email"]})
+    assert len(_to_us(smtp)) == 10 and len(_confirmations(smtp)) == 1
+    assert _confirmation_log(capsys) == ["sent"] + ["not sent: had one within a day"] * 9
+
+
+def test_confirmation_again_after_a_day(client, smtp, monkeypatch):
+    client.post("/api/audit", json=VALID)
+    later = redaccel_app.time.time() + redaccel_app.CONFIRM_AGAIN_S + 1
+    monkeypatch.setattr(redaccel_app.time, "time", lambda: later)
+    client.post("/api/audit", json=VALID)
+    assert len(_confirmations(smtp)) == 2
+
+
+def test_a_flood_gets_no_more_than_the_hourly_limit(client, smtp):
+    for n in range(redaccel_app.CONFIRM_MAX_AN_HOUR + 5):
+        client.post("/api/audit", json={**VALID, "email": "p%d@example.com" % n})
+    assert len(_confirmations(smtp)) == redaccel_app.CONFIRM_MAX_AN_HOUR
+    assert len(_to_us(smtp)) == redaccel_app.CONFIRM_MAX_AN_HOUR + 5  # every request still reaches us
+
+
+@pytest.mark.parametrize("brand,category,gets_one", [
+    ("GgLgonpKAgzDkyNZB", "CWbehgJiflDOVnHYDrw", False),  # as the robots of December wrote them
+    ("wxAWjlSCLMUYKjawqZaiah", "JMWxNXOZYrJzXkYw", False),
+    ("PostBoxPing", "LoRaWAN smart mailbox sensors", True),
+    ("McDonaldsMacBookPro", "Fast food", True),
+])
+def test_robots_get_no_confirmation_but_still_reach_us(client, smtp, brand, category, gets_one):
+    client.post("/api/audit", json={**VALID, "brand": brand, "category": category})
+    assert len(_to_us(smtp)) == 1 and bool(_confirmations(smtp)) is gets_one
+
+
+def test_no_confirmation_when_our_own_mail_failed(client, smtp, capsys):
+    smtp.fail_with = OSError("connection refused")
+    assert client.post("/api/audit", json=VALID).status_code == 503
+    assert smtp.sent == [] and _confirmation_log(capsys) == []
+
+
+def test_a_failed_confirmation_is_logged_never_shown_and_never_repeated(client, smtp, capsys, monkeypatch):
+    real = redaccel_app._deliver
+
+    def only_ours(msg, sender, recipient, cfg):
+        if recipient != "contact@redaccel.com":
+            raise OSError("550 blocked")
+        real(msg, sender, recipient, cfg)
+    monkeypatch.setattr(redaccel_app, "_deliver", only_ours)
+    r = client.post("/api/audit", json=VALID)
+    assert r.status_code == 200 and r.get_json() == {"ok": True}
+    client.post("/api/audit", json=VALID)  # the server may have taken the first one before it hung up
+    assert _confirmation_log(capsys) == ["failed: OSError", "not sent: had one within a day"]
+    assert len(_to_us(smtp)) == 2
+
+
+def test_failures_count_for_the_hourly_limit(client, smtp, capsys, monkeypatch):
+    def hangs(to, *rest):
+        raise OSError("timed out")
+    monkeypatch.setattr(redaccel_app, "build_confirmation", hangs)
+    for n in range(redaccel_app.CONFIRM_MAX_AN_HOUR + 3):
+        client.post("/api/audit", json={**VALID, "email": "p%d@example.com" % n})
+    assert _confirmation_log(capsys)[-4:] == ["failed: OSError"] + ["not sent: too many this hour"] * 3
+
+
+def test_one_mailbox_written_in_many_ways_gets_one(client, smtp):
+    for email in ("ash+1@example.com", "ash+2@example.com", "a.s.h@example.com", "ASH@example.com"):
+        client.post("/api/audit", json={**VALID, "email": email})
+    assert len(_confirmations(smtp)) == 1 and len(_to_us(smtp)) == 4
+
+
+def test_no_more_than_the_daily_limit(client, smtp, capsys, monkeypatch):
+    clock = [redaccel_app.time.time()]
+    monkeypatch.setattr(redaccel_app.time, "time", lambda: clock[0])
+    for n in range(redaccel_app.CONFIRM_MAX_A_DAY + 5):
+        client.post("/api/audit", json={**VALID, "email": "p%d@example.com" % n})
+        clock[0] += 600
+    assert len(_confirmations(smtp)) == redaccel_app.CONFIRM_MAX_A_DAY
+    assert _confirmation_log(capsys)[-1] == "not sent: too many today"
+
+
+def test_probes_never_send_a_confirmation(client, smtp, probe_secret):
+    for mode in ("dry", "send"):
+        client.post("/api/audit", json=VALID, headers={"X-Redaccel-Probe": probe_secret, "X-Redaccel-Probe-Mode": mode})
+    assert _confirmations(smtp) == []
+
+
+def test_probe_dry_builds_the_confirmation_too(client, smtp, probe_secret, monkeypatch):
+    monkeypatch.setattr(redaccel_app, "CONFIRMATION_TEXT", None)  # broken: the probe's next run must see it
+    r = client.post("/api/audit", json=VALID, headers={"X-Redaccel-Probe": probe_secret})
+    assert r.status_code == 500
+
+
+def test_confirmation_runs_beside_the_answer(monkeypatch):
+    done = threading.Event()
+    redaccel_app._in_background(lambda x: done.set() if x == 1 else None, 1)
+    assert done.wait(5)
+
+
+def test_goodbye_that_fails_does_not_undo_a_mail_the_server_took(client, smtp, monkeypatch):
+    def cut(self):
+        raise OSError("connection reset")
+    monkeypatch.setattr(smtp, "quit", cut)
+    assert client.post("/api/audit", json=VALID).status_code == 200
+    assert len(_to_us(smtp)) == 1
 
 
 # ---------------------------------------------------------------------------
@@ -524,7 +700,7 @@ def test_black_week_without_slash_redirects(client):
 def test_audit_accepts_a_source_tag_and_logs_it(client, smtp, capsys):
     r = client.post("/api/audit", json=dict(VALID, source="black-week"))
     assert r.status_code == 200
-    assert len(smtp.sent) == 1
+    assert len(_to_us(smtp)) == 1
     assert '"source": "black-week"' in capsys.readouterr().out
 
 
