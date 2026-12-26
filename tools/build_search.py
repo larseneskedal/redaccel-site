@@ -102,7 +102,7 @@ PAGE_TMPL = u"""{head}
 
 <main id="main" class="article">
   <div class="shell">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">redaccel.com</a> <span aria-hidden="true">/</span> <span>search</span></nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span>Search</span></nav>
     <h1>Search redaccel.com</h1>
     <p class="lede">Every page, guide, case study and article on the site. Runs in your browser; nothing is sent anywhere.</p>
     <form class="audit-form search-form" role="search" action="/search/" method="get">

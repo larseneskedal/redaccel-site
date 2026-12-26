@@ -311,7 +311,7 @@
     }, { passive: true });
 
     var heads = Array.prototype.filter.call(
-      article.querySelectorAll('.shell > h2'),
+      article.querySelectorAll('.shell > h2, .shell > article > h2'),
       function (h) { return !h.closest('.sources') && !h.closest('.cta-panel'); }
     );
     if (heads.length > 2) {

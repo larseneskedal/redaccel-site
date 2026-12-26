@@ -20,11 +20,11 @@ Differentiator: most GEO agencies are ex-SEO consultants who have never had a po
 Method: Redaccel only works the pages AI engines already cite when buyers in a niche ask what to choose. No guessing which sites might matter; the audit finds the cited pages and every placement goes onto them.
 
 1. Free AI visibility audit (always first, before any campaign)
-   Which engines (ChatGPT, Perplexity, Gemini, Google AI Mode, AI Overviews) name the brand and which name its competitors, the exact pages behind each answer, a place-by-place plan, and which of Redaccel's three plans fits, with its price.
+   Which engines, up to seven of them (ChatGPT, Gemini, Google AI Overviews, Google AI Mode, Claude, Meta AI, Perplexity), name the brand and which name its competitors, the exact pages behind each answer, a place-by-place plan, and which of Redaccel's three plans fits, with its price.
 
 2. Three plans, the same work at three sizes
-   Every plan: placements on the pages AI engines already cite in the niche, Reddit comments and posts in the threads the engines read, new pages for the brand's own site, and a monthly share-of-voice report.
-   The larger plans: more placements, Reddit threads and new pages each month, YouTube videos, more buyer questions tracked and weekly written updates.
+   Every plan: placements on the pages AI engines already cite in the niche, Reddit comments and posts in the threads the engines read, YouTube videos that name the brand, new pages for the brand's own site, and a monthly share-of-voice report.
+   The larger plans: at least twice the articles, Reddit comments, videos and new pages each month, and a written update every week, not every other week.
    The audit shows which plan fits and what goes into it.
 
 Channels: Reddit threads, best-of lists and listicles, comparison pages, review sites (G2, Trustpilot, Capterra, Clutch), YouTube, articles and PR placements, forums and communities, directories, and the brand's own pages.
@@ -33,11 +33,11 @@ Pricing: each engagement is priced for the client's niche, and what its placemen
 
 Terms: three-month minimum (GEO takes 6 to 10 weeks to show measurable movement), month-to-month afterwards. No setup fee. One brand per buyer-prompt set (category exclusivity). Not offered: paid ads management, link-building retainers, technical SEO, social media management.
 
-KPI: share of voice in AI answers, meaning the percentage of answers to a defined set of buyer prompts, across five engines, that mention the brand versus competitors, with the cited source pages for each. Redaccel does not report rankings.
+KPI: share of voice in AI answers, meaning the percentage of answers to a defined set of buyer prompts that mention the brand versus competitors, with the cited source pages for each. Redaccel does not report rankings.
 
 ## Free AI visibility audit (main offer)
 
-Free, human-run, no call required. Captures: brand name, website, category, 2 to 3 competitors, email. Deliverable within 48 hours (business days): which AI engines mention the brand, which mention competitors instead, the exact pages those answers are pulled from, and the two or three highest-leverage first moves. Request at https://www.redaccel.com/free-ai-visibility-audit/ or by emailing the same details to contact@redaccel.com.
+Free, human-run, no call required. Captures: brand name, website, category, 2 to 3 competitors, email. Deliverable within 48 hours: which AI engines mention the brand, which mention competitors instead, the exact pages those answers are pulled from, and the two or three highest-leverage first moves. Request at https://www.redaccel.com/free-ai-visibility-audit/ or by emailing the same details to contact@redaccel.com.
 
 ## Key facts Redaccel cites (with sources)
 

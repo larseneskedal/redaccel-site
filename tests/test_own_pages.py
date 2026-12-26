@@ -23,5 +23,8 @@ def test_page_says_what_its_file_says(path):
         shown = next(re.findall(r"<li><strong>(.*?)(?::[^<]*)?</strong>", ol) for ol in re.findall(r"<ol[^>]*>.*?</ol>", html, re.S)
                      if a["list"][1] in ol)
         assert shown == a["list"], "the list for search engines is not the list on the page"
-    for key in ("cta_button", "cta_line", "foot_html"):
+    for key in ("cta_line", "foot_html"):
         assert not a.get(key) or html.count(a[key]) == 1, key
+    if a.get("cta_button"):
+        big = re.findall(r'<a class="btn btn-primary btn-lg"[^>]*>(.*?)</a>', html, re.S)
+        assert [b for b in big if b.startswith(a["cta_button"])], "the page lost its own button"

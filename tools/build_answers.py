@@ -55,13 +55,13 @@ PAGE_TMPL = u"""{head}
 
 <main id="main" class="article">
   <div class="shell">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">redaccel.com</a> <span aria-hidden="true">/</span> <a href="/guides/">guides</a> <span aria-hidden="true">/</span> <span>{slug}</span></nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span>{crumb}</span></nav>
     <article>
     <h1>{h1}</h1>
     <div class="dateline"><span class="flag">{dateline}</span> <span>{read_minutes} min read</span> <span>By Redaccel</span></div>
 
     <div class="extract">
-      <div class="extract-chip"><span class="tag">Extract</span> <span>{extract_chip}</span></div>
+      <div class="extract-chip"><span class="tag">In short</span></div>
 {extract_html}
     </div>
 
@@ -105,7 +105,7 @@ HUB_TMPL = u"""{head}
 <main id="main" class="blog-hub">
   <section class="page-hero">
     <div class="shell">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">redaccel.com</a> <span aria-hidden="true">/</span> <span>guides</span></nav>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span>Guides</span></nav>
       <div class="hub-head">
         <h1>Guides and straight answers</h1>
         <p class="lede">The questions buyers ask AI engines about GEO, Reddit marketing and AI visibility, answered in plain words with the sources attached.</p>
@@ -231,10 +231,9 @@ def render(a):
                        og_title=a.get("og_title"), og_description=a.get("og_description"),
                        jsonld=jsonld(a, url))
     return PAGE_TMPL.format(
-        head=head, header=_parts.header("/guides/"), slug=a["slug"], h1=a["h1"],
+        head=head, header=_parts.header("/guides/"), crumb=_parts.crumb(a["slug"]), h1=a["h1"],
         dateline=a.get("dateline") or ("Updated " + month_year(a["date_modified"])),
         read_minutes=max(2, round(words / 220)),
-        extract_chip=a.get("extract_chip") or ("redaccel.com &middot; " + month_year(a["date_published"])),
         extract_html=a["extract_html"], body_html=a["body_html"], faq_html=faq_html,
         sources_html=sources_html, mark=_parts._MARK % {"c": "#fff"}, related_html=related_html,
         cta=_parts.CTA, footer=_parts.FOOTER.format(updated=month_year(a["date_modified"])))

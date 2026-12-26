@@ -657,16 +657,13 @@ def _visible(html, which):
     return ('<div data-bw="%s">' % which) in html
 
 
-def test_black_week_page_is_open_before_the_end_and_noindex(client, monkeypatch):
-    from datetime import datetime, timezone
-    monkeypatch.setattr(redaccel_app, "BLACK_WEEK_END", datetime(2999, 1, 1, tzinfo=timezone.utc))
+def test_black_week_page_is_noindex_and_the_old_offer_is_out(client):
     r = client.get("/black-week/")
     html = r.get_data(as_text=True)
     assert r.status_code == 200
     assert r.headers["X-Robots-Tag"] == "noindex"
     assert 'name="robots" content="noindex' in html
-    assert _visible(html, "open") and not _visible(html, "closed")
-    assert "30% off" in html
+    assert _visible(html, "closed") and "30% off" not in html and "data-bw=\"open\"" not in html
 
 
 def test_black_week_page_says_closed_after_the_end(client, monkeypatch):

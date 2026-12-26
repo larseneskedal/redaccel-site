@@ -64,7 +64,7 @@ CASES = [
         "objective": "Establish a fast-growing, high-ticket software company as a trusted, community-endorsed option for people starting a content creator business, drive long-term Google and AI visibility for the brand name, and turn the inbound questions into customers.",
         "strategy": [
             "Experience-based posts in the communities where the buyers already are: the side project, online income and entrepreneur communities.",
-            "Natural comments from aged accounts to set the tone early and keep the threads honest and useful.",
+            "Natural comments to set the tone early and keep the threads honest and useful.",
             "Threads built around the brand name and the questions a buyer asks before a five-figure decision.",
             "Sentiment monitoring: hostile or misleading claims answered with facts, accurate narratives reinforced.",
             "Inbound DMs answered directly, with product questions and use cases explained, and interested people guided to the company.",
@@ -196,7 +196,7 @@ CASES = [
         "title": "Case study: Peptide Bureau, funnel value from $0 to $200K+ a year in 5 months, with $0 spent",
         "meta": "Peptide Bureau is a peptide education site with an affiliate model, built from nothing with Reddit as the lead channel. Funnel value went from $0 to $200K+ a year in the first 5 months with $0 spent, ChatGPT is the biggest known source of buyers, and AI visibility is up more than 300 percent.",
         "stats": [("$200K+", "funnel value a year, from $0 in the first 5 months, with $0 spent"), ("ChatGPT", "is the biggest known source of buyers"), ("300%+", "rise in AI visibility since the campaign began")],
-        "objective": "Build a brand-new site into one the AI engines name when buyers ask about peptides. Peptide Bureau started with no audience, no links and no search presence. The work was Reddit: useful, disclosed comments in the threads where people compare peptide vendors and protocols, and where the AI engines go to build their answers.",
+        "objective": "Build a brand-new site into one the AI engines name when buyers ask about peptides. Peptide Bureau started with no audience, no links and no search presence. The work was Reddit: useful comments in the threads where people compare peptide vendors and protocols, and where the AI engines go to build their answers.",
         "strategy": [
             "A fixed set of buyer questions measured across the AI engines on day zero, so the change could be attributed rather than assumed.",
             "Comment placements in the threads the engines already cite: more than 100 placements across 60 subreddits, each logged with its permalink and checked weekly for survival.",
@@ -211,7 +211,7 @@ CASES = [
             "More than 100 comment placements across 60 subreddits, all logged and survival-checked.",
             "The campaign is still running, and the results page is updated as the measurement moves.",
         ],
-        "impact": "This is the campaign we point to when a prospect asks whether Reddit can move what AI engines say. It can: the threads the engines already cite are where the change came from, measured on a fixed prompt set from day zero. It also set the removal rates and account rules we apply on every campaign.",
+        "impact": "This is the campaign we point to when a prospect asks whether Reddit can move what AI engines say. It can: the threads the engines already cite are where the change came from, measured on a fixed prompt set from day zero. It also set the removal rates and comment rules we apply on every campaign.",
         "fineprint": FINE_OLD + " Funnel value is the yearly value of the funnel, in US dollars. It is not a figure for money received. Buyer sources come from first-source tracking on the site, and a buyer whose source is not known is not counted.",
         "modified": "2026-12-03",
         "updated": "December 2026",
@@ -250,13 +250,13 @@ def case_page(c):
                        og_title=c["title"], jsonld=ld) + "\n"
     body = HEADER + """<main id="main" class="article">
   <div class="shell">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">redaccel.com</a> <span aria-hidden="true">/</span> <a href="/case-studies/">case studies</a> <span aria-hidden="true">/</span> <span>%(short_l)s</span></nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/case-studies/">Case studies</a> <span aria-hidden="true">/</span> <span>%(short)s</span></nav>
     <article>
     <h1>%(title)s</h1>
     <div class="dateline"><span class="flag">%(flag)s</span> <span>%(period)s</span> <span>%(category)s</span></div>
 
     <div class="extract">
-      <div class="extract-chip"><span class="tag">Extract</span> <span>redaccel.com &middot; case study &middot; %(short)s</span></div>
+      <div class="extract-chip"><span class="tag">In short</span></div>
       <p><mark>%(extract)s</mark></p>
     </div>
 
@@ -282,7 +282,7 @@ def case_page(c):
       <h2>Find out where you stand</h2>
       <p>We run the same measurement for you first, free: which AI engines and which Reddit threads name your competitors and not you.</p>
       <div class="cta-actions">
-        <a class="btn btn-primary btn-lg" href="/free-ai-visibility-audit/">Get the free AI visibility audit</a>
+        <a class="btn btn-primary btn-lg" href="/free-ai-visibility-audit/">Get your free AI audit</a>
         <span class="cta-note">48 hours &middot; no call &middot; no mailing list</span>
       </div>
     </aside>
@@ -322,7 +322,7 @@ def hub_page():
     body = HEADER + """<main id="main">
   <section class="page-hero">
     <div class="shell">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">redaccel.com</a> <span aria-hidden="true">/</span> <span>case studies</span></nav>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span>Case studies</span></nav>
       <h1>Case studies</h1>
       <p class="lede">Client work with the results stated plainly. A client that has not agreed to be named is described by what it sells. The numbers come from the campaign reports and our own daily tracking, and each page says what was measured and over what time.</p>
       <div class="dateline"><span class="flag">Updated December 2026</span> <span>Five campaigns, each led by its best number</span></div>
@@ -345,7 +345,7 @@ def hub_page():
         <h2>See what the engines say about your category</h2>
         <p>Before any contract we measure which sources the AI engines cite in your category and whether you are on them.</p>
         <div class="cta-actions">
-          <a class="btn btn-primary btn-lg" href="/free-ai-visibility-audit/">Get the free AI visibility audit</a>
+          <a class="btn btn-primary btn-lg" href="/free-ai-visibility-audit/">Get your free AI audit</a>
           <span class="cta-note">48 hours &middot; no call &middot; no mailing list</span>
         </div>
       </aside>

@@ -153,13 +153,13 @@ ARTICLE_TMPL = u"""<!DOCTYPE html>
 
 <main id="main" class="article">
   <div class="shell">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">redaccel.com</a> <span aria-hidden="true">/</span> <a href="/blog/">blog</a> <span aria-hidden="true">/</span> <span>{slug}</span></nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/blog/">Blog</a> <span aria-hidden="true">/</span> <span>{crumb}</span></nav>
     <article>
     <h1>{h1}</h1>
     <div class="dateline"><span class="flag">{dateline_flag}</span> <span>{read_minutes} min read</span> <span>By Redaccel</span></div>
 
     <div class="extract">
-      <div class="extract-chip"><span class="tag">Extract</span> <span>{extract_chip}</span></div>
+      <div class="extract-chip"><span class="tag">In short</span></div>
 {extract_html}
     </div>
 
@@ -252,11 +252,10 @@ def render_article(a):
         url=url,
         jsonld=build_jsonld(a, url),
         header=_parts.header("/blog/"),
-        slug=a["slug"],
+        crumb=_parts.crumb(a["slug"]),
         h1=a["h1"],
         dateline_flag=a.get("dateline") or ("Updated " + month_year(a["date_modified"])),
         read_minutes=a["read_minutes"],
-        extract_chip=a.get("extract_chip") or ("redaccel.com &middot; " + month_year(a["date_published"])),
         extract_html=a["extract_html"],
         body_html=a["body_html"],
         faq_html="\n".join(faq_html),
@@ -291,7 +290,7 @@ HUB_TMPL = u"""<!DOCTYPE html>
 <main id="main" class="blog-hub">
   <section class="page-hero">
     <div class="shell">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">redaccel.com</a> <span aria-hidden="true">/</span> <span>blog</span></nav>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span>Blog</span></nav>
       <div class="hub-head">
         <h1>Field notes on GEO</h1>
         <p class="lede">One sourced article a week on how AI engines choose what to cite, and what that means for your brand.</p>

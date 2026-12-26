@@ -147,11 +147,11 @@ def build():
         _parts.header(""),
         '<main id="main" class="article">',
         '  <div class="shell">',
-        '    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">redaccel.com</a> <span aria-hidden="true">/</span> <span>ai-visibility-checklist</span></nav>',
+        '    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span>AI visibility checklist</span></nav>',
         "    <article>",
         "    <h1>The AI Visibility Audit Checklist</h1>",
         '    <span class="dateline"><span class="flag">Updated October 2026</span> · 12 checks · about 3 hours end to end</span>',
-        "    <p>The twelve checks we run on a brand before we will quote them. Most take under an hour. "
+        "    <p>The twelve checks we run on a brand before we will quote them. Set aside an afternoon: all twelve take about 3 hours. "
         "Together they tell you whether you have a distribution problem, a positioning problem, or no problem at all.</p>",
         "\n".join(body),
         "    <h2>How to read your results</h2>",

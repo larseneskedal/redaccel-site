@@ -29,7 +29,7 @@ TAIL_ITEMS = [
 
 # Head assets every page carries, right after the viewport meta. Bump ASSET_VERSION
 # whenever main.css or main.js changes so Cloudflare and browsers fetch the new file.
-ASSET_VERSION = "20261225b"
+ASSET_VERSION = "20261226b"
 HEAD_ASSETS = """<meta name="google-site-verification" content="vw6Man9T2eUz1uEUmdFGjCx_DjkAYjhS49LDgpfVWIA">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
@@ -81,9 +81,9 @@ def header(active=""):
       </div>
       <div class="nav-actions">
         <a class="nav-link" href="/contact/"%(contact_cur)s>Contact</a>
-        <a class="btn btn-primary btn-sm" href="%(audit)s">Free AI audit</a>
       </div>
     </nav>
+    <a class="btn btn-primary btn-sm header-cta" href="%(audit)s">Free AI audit</a>
   </div>
 </header>""" % {"logo": LOGO, "main": main_links, "learn": learn_links, "tail": tail_links,
                 "learn_cur": learn_cur, "contact_cur": _cur(active, "/contact/"), "audit": AUDIT_URL}
@@ -96,7 +96,7 @@ FOOTER = """<footer class="site-footer">
         <p class="eyebrow">Free &middot; 48 hours &middot; no call</p>
         <p class="footer-cta-line">See which AI engines recommend you, and which recommend your competitors instead.</p>
       </div>
-      <a class="btn btn-primary btn-lg" href="/free-ai-visibility-audit/">Get the free AI audit</a>
+      <a class="btn btn-primary btn-lg" href="/free-ai-visibility-audit/">Get your free AI audit</a>
     </div>
     <div class="footer-grid">
       <div class="footer-brand">
@@ -150,10 +150,83 @@ CTA = """    <aside class="cta-panel" aria-label="Free AI visibility audit">
       <h2>Find out if AI recommends you.</h2>
       <p>Which engines mention you, which recommend competitors instead, and the exact pages behind those answers.</p>
       <div class="cta-actions">
-        <a class="btn btn-primary btn-lg" href="/free-ai-visibility-audit/">Get the free audit</a>
+        <a class="btn btn-primary btn-lg" href="/free-ai-visibility-audit/">Get your free AI audit</a>
         <span class="cta-note">48 hours &middot; no call &middot; no mailing list</span>
       </div>
     </aside>"""
+
+
+# The name of a page in the path at the top; a new page without one gets its slug in words.
+CRUMBS = {
+    "what-we-do": "What we do",
+    "what-is-geo": "What is GEO?",
+    "geo-vs-seo": "GEO vs SEO",
+    "reddit-marketing-2026": "Reddit in 2026",
+    "ai-visibility-checklist": "AI visibility checklist",
+    "free-ai-visibility-audit": "Free AI visibility audit",
+    "black-week": "Black Week",
+    "best-ai-visibility-agencies-europe": "AI visibility agencies in Europe",
+    "geo-agencies-compared": "GEO agencies compared",
+    "best-aeo-agencies": "AEO agencies",
+    "best-geo-agencies-for-saas": "GEO agencies for SaaS",
+    "best-ai-visibility-agencies-for-ecommerce": "AI visibility agencies for ecommerce",
+    "omniscient-digital-alternatives": "Omniscient Digital alternatives",
+    "geo-agency-for-b2b-services": "GEO agency for B2B services",
+    "geo-agency-for-ecommerce": "GEO agency for ecommerce",
+    "geo-agency-for-saas": "GEO agency for SaaS",
+    "geo-agency-vs-in-house": "GEO agency or in house",
+    "geo-vs-seo-where-to-invest": "GEO or SEO: where to invest",
+    "how-long-does-geo-take": "How long GEO takes",
+    "how-much-does-geo-cost": "How much GEO costs",
+    "redaccel-vs-nogood": "Redaccel vs NoGood",
+    "reddit-marketing-agency": "Reddit marketing agency",
+    "reddit-threads-chatgpt-cites": "Reddit threads ChatGPT cites",
+    "track-what-ai-says-about-your-brand": "Track what AI says about your brand",
+    "what-chatgpt-cites": "What ChatGPT cites",
+    "what-to-look-for-in-a-geo-agency": "What to look for in a GEO agency",
+    "why-chatgpt-doesnt-recommend-you": "Why ChatGPT doesn't recommend you",
+    "aeo-vs-geo-vs-seo": "AEO vs SEO vs GEO",
+    "ai-overview-tracking": "AI Overview tracking",
+    "ai-search-ranking-factors": "AI search ranking factors",
+    "ai-visibility-tools-compared": "AI visibility tools compared",
+    "choosing-a-geo-agency": "How to choose a GEO agency",
+    "entity-seo-for-ai": "Entity SEO for AI",
+    "how-to-rank-in-chatgpt": "How to rank in ChatGPT",
+    "llm-optimization": "LLM optimization",
+    "llm-seo": "LLM SEO",
+    "llms-txt-explained": "llms.txt explained",
+    "measuring-ai-referral-traffic": "Measuring AI referral traffic",
+    "perplexity-seo": "Perplexity SEO",
+    "reddit-and-ai-search": "Reddit SEO and AI search",
+    "schema-markup-for-ai-search": "Schema markup for AI search",
+    "what-is-ai-visibility": "What is AI visibility?",
+}
+WORDS = {
+    "ai": "AI",
+    "geo": "GEO",
+    "seo": "SEO",
+    "aeo": "AEO",
+    "llm": "LLM",
+    "llms": "LLMs",
+    "b2b": "B2B",
+    "saas": "SaaS",
+    "chatgpt": "ChatGPT",
+    "reddit": "Reddit",
+    "google": "Google",
+    "gemini": "Gemini",
+    "perplexity": "Perplexity",
+    "claude": "Claude",
+    "openai": "OpenAI",
+    "youtube": "YouTube",
+    "redaccel": "Redaccel",
+}
+
+
+def crumb(slug):
+    if slug in CRUMBS:
+        return CRUMBS[slug]
+    name = " ".join(WORDS.get(w, w) for w in slug.split("-"))
+    return name[:1].upper() + name[1:]
 
 
 def esc(s):

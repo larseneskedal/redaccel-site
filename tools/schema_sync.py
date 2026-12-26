@@ -84,7 +84,7 @@ class _Text(HTMLParser):
             self._in_answer -= 1
         elif tag == "details" and self._in_item:
             q = " ".join("".join(self._q).split())
-            ans = " ".join("".join(self._a).split())
+            ans = re.sub(r" (?=[.,;:?!])", "", " ".join("".join(self._a).split()))
             if q and ans:
                 self.faq.append((q, ans))
             self._in_item = False
