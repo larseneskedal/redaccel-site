@@ -19,7 +19,7 @@ LEARN_ITEMS = [
     ("/what-is-geo/", "What is GEO?", "The plain definition, with sources"),
     ("/geo-vs-seo/", "GEO vs SEO", "What changes and what carries over"),
     ("/reddit-marketing-2026/", "Reddit in 2026", "Why engines cite Reddit, and what survives"),
-    ("/geo-agencies-compared/", "GEO agencies compared", "30 days of citation data"),
+    ("/geo-agencies-compared/", "Best GEO agencies, compared", "Which one fits you"),
     ("/guides/", "All guides", "Straight answers to the questions buyers ask AI"),
     ("/blog/", "Blog", "One sourced article every Tuesday"),
 ]

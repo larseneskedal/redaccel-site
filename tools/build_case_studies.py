@@ -181,6 +181,7 @@ CASES = [
         "h_impact": "How long it took",
         "impact": "Three months to reach the top spot, and more than a year at the top after that.",
         "fineprint": "This campaign ran before our current tracking, so this page states the one result and no traffic or lead figures. The keyword is not published because it would name the client.",
+        "more": '<a href="/geo-agency-for-b2b-services/">GEO agency for B2B service businesses</a>',
         **DEC,
     },
     {
@@ -273,7 +274,7 @@ def case_page(c):
     <h2>%(h_impact)s</h2>
     <p>%(impact)s</p>
 
-    <p class="small">%(fineprint)s</p>
+    <p class="small">%(fineprint)s</p>%(more)s
     </article>
 
     <aside class="cta-panel" aria-label="Free AI visibility audit">
@@ -295,6 +296,7 @@ def case_page(c):
         "flag": c.get("flag", "Reddit campaign"), "h_objective": c.get("h_objective", "Objective"),
         "h_results": c.get("h_results", "Results"), "h_impact": c.get("h_impact", "Why it worked"),
         "fineprint": c.get("fineprint", FINE_OLD),
+        "more": '\n    <p class="small">%s</p>' % c["more"] if c.get("more") else "",
     } + footer(c.get("updated", "September 2026"))
     return head + body
 

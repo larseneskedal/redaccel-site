@@ -11,7 +11,9 @@ coverage can be read off the files. Same house rules as articles: no em dashes, 
 
 Fields: slug, kind (guide|service), title, meta_description, h1, dateline, extract_chip,
 extract_html, body_html, faq [{q, a}], sources [html], prompts [str], related [[href,
-label]], date_published, date_modified, hub_summary.
+label]], date_published, date_modified, hub_summary. Optional: list (the names of a ranked list, for
+the page's data), cta_button and cta_line (its own button and line), foot_html (a section under the
+questions), minutes (false leaves the reading time out).
 
 Writes site/<slug>/index.html with a .answer marker (build_sitemap.py and
 build_search.py read it), site/guides/index.html, and the "## Guides and answers"
@@ -41,8 +43,8 @@ GUIDES = [  # the hand-written guides that share the hub, in display order
      "Side by side: only about 12 percent of AI-cited URLs rank in Google's top 10."),
     ("/reddit-marketing-2026/", "Is Reddit marketing still worth it in 2026?",
      "Reddit's July 2026 LLM-detection crackdown, what survives it, organic versus Reddit Ads."),
-    ("/geo-agencies-compared/", "Which GEO agencies do AI engines actually recommend?",
-     "30 days of citation data on 28 buyer questions, and the pages the names are copied from."),
+    ("/geo-agencies-compared/", "The best GEO agencies in 2026",
+     "Redaccel and seven more generative engine optimization agencies compared: what each one is best for, which one fits you, what GEO costs and how to pick."),
     ("/ai-visibility-checklist/", "The AI Visibility Audit Checklist",
      "Twelve checks to run before trusting an AI visibility score."),
 ]
@@ -209,6 +211,9 @@ def jsonld(a, url):
         {"@type": "ListItem", "position": 2, "name": "Guides", "item": SITE + "/guides/"},
         {"@type": "ListItem", "position": 3, "name": a["h1"], "item": url},
     ]})
+    if a.get("list"):
+        graph.append({"@type": "ItemList", "name": a["h1"], "itemListElement": [
+            {"@type": "ListItem", "position": i, "name": n} for i, n in enumerate(a["list"], 1)]})
     graph.append({"@type": "FAQPage", "mainEntity": faq})
     return json.dumps({"@context": "https://schema.org", "@graph": graph}, indent=2, ensure_ascii=False)
 
@@ -233,6 +238,22 @@ def render(a):
         extract_html=a["extract_html"], body_html=a["body_html"], faq_html=faq_html,
         sources_html=sources_html, mark=_parts._MARK % {"c": "#fff"}, related_html=related_html,
         cta=_parts.CTA, footer=_parts.FOOTER.format(updated=month_year(a["date_modified"])))
+
+
+def finish(a, html):
+    """What a page may set for itself: its button, the line above it, a section under the questions."""
+    if a.get("cta_button") or a.get("cta_line"):
+        own = _parts.CTA
+        if a.get("cta_button"):
+            own = re.sub(r'(<a class="btn btn-primary btn-lg"[^>]*>).*?(</a>)', lambda m: m.group(1) + a["cta_button"] + m.group(2), own)
+        if a.get("cta_line"):
+            own = re.sub(r"(</h2>\s*<p>).*?(</p>)", lambda m: m.group(1) + a["cta_line"] + m.group(2), own, count=1, flags=re.S)
+        html = html.replace(_parts.CTA, own)
+    if a.get("foot_html"):
+        html = html.replace('    <details class="sources">', a["foot_html"] + '\n    <details class="sources">', 1)
+    if a.get("minutes") is False:
+        html = re.sub(r" <span>\d+ min read</span>", "", html, count=1)
+    return html
 
 
 def card(href, title, summary, kicker, date=None):
@@ -296,7 +317,7 @@ def build():
     for a in answers:
         out = os.path.join(SITE_DIR, a["slug"], "index.html")
         os.makedirs(os.path.dirname(out), exist_ok=True)
-        io.open(out, "w", encoding="utf-8").write(render(a))
+        io.open(out, "w", encoding="utf-8").write(finish(a, render(a)))
         io.open(os.path.join(SITE_DIR, a["slug"], ".answer"), "w").write(a["slug"] + "\n")
         print("built /%s/ (%s, covers %d prompts)" % (a["slug"], a["kind"], len(a["prompts"])))
     hub = os.path.join(SITE_DIR, "guides", "index.html")

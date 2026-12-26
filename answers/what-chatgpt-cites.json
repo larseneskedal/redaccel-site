@@ -16,7 +16,7 @@
     {"q": "How do I see which sources ChatGPT cites for my category?", "a": "Run your buyers' questions with search on, open every citation, and tally the URLs by page type. Do it more than once per question because retrieval varies. Or request our free audit, which runs the same method on five engines and sends back the source list."}
   ],
   "sources": [
-    "Redaccel tracking in Peec AI, 28 non-branded questions about GEO and Reddit agencies, ChatGPT, Gemini and Google AI Overviews, 25 August to 24 September 2026, about 2,600 answers; the engine split from a 30-day run of 31 prompts on three engines; and Redaccel's own ChatGPT audit of redaccel.com, 25 prompts, 200 citations. Method on <a href=\"/geo-agencies-compared/\">GEO agencies compared</a> and the <a href=\"/ai-visibility-checklist/\">audit checklist</a>.",
+    "Redaccel tracking in Peec AI, 28 non-branded questions about GEO and Reddit agencies, ChatGPT, Gemini and Google AI Overviews, 25 August to 24 September 2026, about 2,600 answers; the engine split from a 30-day run of 31 prompts on three engines; and Redaccel's own ChatGPT audit of redaccel.com, 25 prompts, 200 citations. Method on <a href=\"/geo-agencies-compared/#our-30-day-measurement\">GEO agencies compared</a> and the <a href=\"/ai-visibility-checklist/\">audit checklist</a>.",
     "Jiang, Zhang, Xing, Chang and Xiao, <a href=\"https://arxiv.org/abs/2610.15382\" rel=\"noopener\">\"Understanding ChatGPT Citations: Evidence from Production Web Search Across Model Generations\"</a>, arXiv, October 2026.",
     "Ahrefs, <a href=\"https://ahrefs.com/blog/ai-search-overlap/\" rel=\"noopener\">\"Only 12% of AI Cited URLs Rank in Google's Top 10 for the Original Prompt\"</a>, 2025.",
     "Ahrefs (Louise Linehan), <a href=\"https://ahrefs.com/blog/ai-overview-citations-top-10/\" rel=\"noopener\">\"Update: 38% of AI Overview Citations Pull From The Top 10\"</a>, March 2026.",
@@ -29,7 +29,7 @@
   ],
   "related": [
     ["/why-chatgpt-doesnt-recommend-you/", "Why ChatGPT doesn't recommend you"],
-    ["/geo-agencies-compared/", "GEO agencies compared, with citation data"],
+    ["/geo-agencies-compared/#our-30-day-measurement", "GEO agencies compared, with citation data"],
     ["/reddit-threads-chatgpt-cites/", "The Reddit threads ChatGPT cites"],
     ["/ai-visibility-checklist/", "The audit checklist"]
   ],
