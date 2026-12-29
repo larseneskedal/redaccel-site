@@ -42,6 +42,7 @@
 ## Articles
 
 - [Blog](https://www.redaccel.com/blog/): Index of all articles, one sourced article a week on GEO and AI search.
+- [GEO strategy: the first 90 days](https://www.redaccel.com/blog/geo-strategy-first-90-days/): A week-by-week GEO roadmap: baseline, prompt set, placement map, then placements. Includes what should have moved at days 14, 30, 60 and 90, and how to tell movement from noise.
 - [Entity SEO: making your brand resolvable](https://www.redaccel.com/blog/entity-seo-for-ai/): How AI engines tell your brand from its namesakes, why most companies do not qualify for Wikipedia, what Wikidata accepts, and how to fix names, addresses and sameAs links in the right order.
 - [Measuring AI referral traffic in GA4](https://www.redaccel.com/blog/measuring-ai-referral-traffic/): A copy-paste GA4 channel group and Looker Studio field for isolating AI referrals, the referrer strings each engine sends, and why the total still understates reality.
 - [Schema markup for AI search, type by type](https://www.redaccel.com/blog/schema-markup-for-ai-search/): What the 2026 evidence says about Article, FAQPage, Organization and Product schema in AI answers, what sameAs does for entity resolution, and a testing routine that checks what engines actually read.

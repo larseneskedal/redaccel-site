@@ -1,6 +1,15 @@
 {
   "articles": [
     {
+      "slug": "geo-strategy-first-90-days",
+      "keyword": "geo strategy",
+      "card_title": "GEO strategy: the first 90 days",
+      "card_summary": "A week-by-week GEO roadmap: baseline, prompt set, placement map, then placements. Includes what should have moved at days 14, 30, 60 and 90, and how to tell movement from noise.",
+      "date_published": "2026-12-29",
+      "date_modified": "2026-12-29",
+      "read_minutes": 8
+    },
+    {
       "slug": "entity-seo-for-ai",
       "keyword": "entity seo",
       "card_title": "Entity SEO: making your brand resolvable",
