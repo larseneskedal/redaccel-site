@@ -171,10 +171,10 @@
     box.className = 'call-step';
     var t = document.createElement('p');
     t.className = 'call-step-title';
-    t.textContent = 'Want to go through the audit together?';
+    t.textContent = 'Pick a time for your walkthrough';
     var p = document.createElement('p');
-    p.textContent = 'Optional. Pick a time two or more days out and we walk you through the findings on a short call. ' +
-      'Skip it and the audit still arrives by email.';
+    p.textContent = 'In 20 minutes we show you what the AI engines say, why, and what to do first. Bring whoever decides on marketing. ' +
+      'Pick a time two or more days out. Only want the PDF? It still arrives by email.';
     var b = document.createElement('button');
     b.type = 'button';
     b.className = 'btn btn-secondary';

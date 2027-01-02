@@ -29,7 +29,7 @@ TAIL_ITEMS = [
 
 # Head assets every page carries, right after the viewport meta. Bump ASSET_VERSION
 # whenever main.css or main.js changes so Cloudflare and browsers fetch the new file.
-ASSET_VERSION = "20261226b"
+ASSET_VERSION = "20270102a"
 HEAD_ASSETS = """<meta name="google-site-verification" content="vw6Man9T2eUz1uEUmdFGjCx_DjkAYjhS49LDgpfVWIA">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
@@ -93,7 +93,7 @@ FOOTER = """<footer class="site-footer">
   <div class="shell">
     <div class="footer-cta">
       <div>
-        <p class="eyebrow">Free &middot; 48 hours &middot; no call</p>
+        <p class="eyebrow">Free &middot; 48 hours &middot; walked through in 20 minutes</p>
         <p class="footer-cta-line">See which AI engines recommend you, and which recommend your competitors instead.</p>
       </div>
       <a class="btn btn-primary btn-lg" href="/free-ai-visibility-audit/">Get your free AI audit</a>
@@ -151,7 +151,7 @@ CTA = """    <aside class="cta-panel" aria-label="Free AI visibility audit">
       <p>Which engines mention you, which recommend competitors instead, and the exact pages behind those answers.</p>
       <div class="cta-actions">
         <a class="btn btn-primary btn-lg" href="/free-ai-visibility-audit/">Get your free AI audit</a>
-        <span class="cta-note">48 hours &middot; no call &middot; no mailing list</span>
+        <span class="cta-note">48 hours &middot; walked through with you &middot; no mailing list</span>
       </div>
     </aside>"""
 

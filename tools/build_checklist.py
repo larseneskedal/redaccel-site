@@ -110,7 +110,7 @@ CTA = """    <aside class="cta-panel" aria-label="Free AI visibility audit">
       <p>We run this list on your brand: which engines mention you, which recommend competitors instead, and the exact pages behind those answers.</p>
       <div class="cta-actions">
         <a class="btn btn-primary btn-lg" href="%s">Get your free AI audit</a>
-        <span class="cta-note">48 hours &middot; no call &middot; no mailing list</span>
+        <span class="cta-note">48 hours &middot; walked through with you &middot; no mailing list</span>
       </div>
     </aside>""" % _parts.AUDIT_URL
 

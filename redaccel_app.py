@@ -388,6 +388,8 @@ Thanks for asking for a free AI visibility audit. We have your request, and the 
 
 It shows which AI engines mention you, which mention your competitors instead, and the exact pages those answers come from.
 
+We also walk you through it in 20 minutes. Pick a time here: https://calendly.com/redaccel/ai-visibility-audit-walkthrough
+
 If you want to add anything, just reply to this mail.
 
 Johan

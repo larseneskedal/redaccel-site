@@ -283,7 +283,7 @@ def case_page(c):
       <p>We run the same measurement for you first, free: which AI engines and which Reddit threads name your competitors and not you.</p>
       <div class="cta-actions">
         <a class="btn btn-primary btn-lg" href="/free-ai-visibility-audit/">Get your free AI audit</a>
-        <span class="cta-note">48 hours &middot; no call &middot; no mailing list</span>
+        <span class="cta-note">48 hours &middot; walked through with you &middot; no mailing list</span>
       </div>
     </aside>
   </div>
@@ -346,7 +346,7 @@ def hub_page():
         <p>Before any contract we measure which sources the AI engines cite in your category and whether you are on them.</p>
         <div class="cta-actions">
           <a class="btn btn-primary btn-lg" href="/free-ai-visibility-audit/">Get your free AI audit</a>
-          <span class="cta-note">48 hours &middot; no call &middot; no mailing list</span>
+          <span class="cta-note">48 hours &middot; walked through with you &middot; no mailing list</span>
         </div>
       </aside>
     </div>
