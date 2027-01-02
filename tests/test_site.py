@@ -477,15 +477,42 @@ def test_a_flood_gets_no_more_than_the_hourly_limit(client, smtp):
     assert len(_to_us(smtp)) == redaccel_app.CONFIRM_MAX_AN_HOUR + 5  # every request still reaches us
 
 
-@pytest.mark.parametrize("brand,category,gets_one", [
-    ("GgLgonpKAgzDkyNZB", "CWbehgJiflDOVnHYDrw", False),  # as the robots of December wrote them
-    ("wxAWjlSCLMUYKjawqZaiah", "JMWxNXOZYrJzXkYw", False),
-    ("PostBoxPing", "LoRaWAN smart mailbox sensors", True),
-    ("McDonaldsMacBookPro", "Fast food", True),
+# All nine requests the form's robots sent from 6 Nov 2026 to 2 Jan 2027: brand, category, competitors.
+ROBOTS = [
+    ("eQbbiolYLAFCjLcgUVg", "GVxaCxQOkUVbXfjPh", "cXDSmnNzllBnCueZ"),
+    ("oGIKYAkhSyVVgnZLdeERMDcS", "seBrDlXNTNKrLPiNZC", "vSQzqbbBTDbOvjwepSr"),
+    ("GgLgonpKAgzDkyNZB", "CWbehgJiflDOVnHYDrw", "mXURulJMxfrBoWNImUP"),
+    ("tnNPNTdrRCiveFBbL", "TIzdqBpiNyaLbTbRw", "TLzPFsxxLZCtnPEmQI"),
+    ("QbHVSZmmbAUBzSzqlTZMEG", "IjKNYMgzMGKYmbFUNYtdh", "afslpbslnolWxzBmPax"),
+    ("TmsCXOFHgGYUcBTO", "KJMmHbDflCfNeuoxxtN", "QDQfHXBLvTmjpTqtXWGp"),
+    ("FwNANUOfpyfXLHEq", "plXbjDEvSjkmoNGFdqcqzSvp", "OZbSVZwwaHmVOyMwDCdFWY"),
+    ("xfoxYtTUJmbQDhadkIRi", "ydjizQBPOKGmYsWb", "AzoBcXoARrErwlWUKA"),
+    ("hSPspvMbWytLadpKgrouiSU", "EoXGSYpLzlHqzUuCvuLqjXg", "DmIFhsKEuFZZtNGEO"),
+]
+
+
+@pytest.mark.parametrize("brand,category,competitors", ROBOTS)
+def test_robots_send_no_mail_at_all_and_stay_in_the_log(client, smtp, capsys, brand, category, competitors):
+    asked = {**VALID, "brand": brand, "category": category, "competitors": competitors}
+    r, form = client.post("/api/audit", json=asked), client.post("/api/audit", data=asked)
+    assert r.status_code == form.status_code == 200 and r.get_json() == {"ok": True}
+    assert smtp.sent == []
+    out = capsys.readouterr().out
+    assert out.count("AUDIT_SUBMISSION ") == out.count("AUDIT_ROBOT ") == 2 and brand in out
+
+
+@pytest.mark.parametrize("brand,category,competitors", [
+    ("LineSpotting shop", "AI agent checkout for online shops", "Stripe Agentic Commerce Protocol"),
+    ("PostBoxPing", "LoRaWAN smart mailbox sensors", "YoLink, Ring Mailbox Sensor, X-Sense"),
+    ("anyseats", "Football Tickets", "Livefootballtickets, FTN"),
+    ("WannerCashCowClub", "YouTube automation course", "Tube Mastery"),         # three capitals inside one word
+    ("GgLgonpKAgzDkyNZB", "padel rackets", "Bullpadel, Nox"),                   # one odd answer is not a robot
+    ("IKEA", "FURNITURE", "JYSK"),
+    ("Erdman Inc", "Zachary", "Zachary"),
 ])
-def test_robots_get_no_confirmation_but_still_reach_us(client, smtp, brand, category, gets_one):
-    client.post("/api/audit", json={**VALID, "brand": brand, "category": category})
-    assert len(_to_us(smtp)) == 1 and bool(_confirmations(smtp)) is gets_one
+def test_people_with_odd_names_still_reach_us(client, smtp, brand, category, competitors):
+    client.post("/api/audit", json={**VALID, "brand": brand, "category": category, "competitors": competitors})
+    assert len(_to_us(smtp)) == 1 and len(_confirmations(smtp)) == 1
 
 
 def test_no_confirmation_when_our_own_mail_failed(client, smtp, capsys):

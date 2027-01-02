@@ -314,6 +314,11 @@ def audit_request():
         "",
         "The 48-hour clock starts now.",
     ])
+    if not probe and _filled_in_by_robot(brand, category, competitors):
+        # No mail to us and none to the address. The answer is the usual one, so the robot learns nothing,
+        # and the whole request stays in the log line above.
+        print("AUDIT_ROBOT " + json.dumps({"brand": brand[:80], "email": email[:300]}), flush=True)
+        return _form_result_page(200) if as_form else jsonify({"ok": True})
     subject = f"Audit request: {brand} ({category})"
     if probe == "dry":
         build_message(email, subject, body)
@@ -324,7 +329,7 @@ def audit_request():
     if probe == "send":
         subject = "[TEST] " + subject
     ok, error = send_email(email, subject, body)
-    if ok and not probe and not (_random_letters(brand) and _random_letters(category)):
+    if ok and not probe:
         _in_background(send_confirmation, email)
     if as_form and not probe:
         return _form_result_page(200 if ok else 503)
@@ -408,6 +413,11 @@ def _random_letters(text: str) -> bool:
     """One word of 10 or more letters whose capitals start in the middle three times or more
     (GgLgonpKAgzDkyNZB), the way the form's robots fill it in. The address beside it is often a stranger's."""
     return bool(re.fullmatch(r"[A-Za-z]{10,}", text)) and len(re.findall(r"[a-z][A-Z]", text)) >= 3
+
+
+def _filled_in_by_robot(*answers: str) -> bool:
+    """Two or more of brand, category and competitors are random letters. One alone can be a real name."""
+    return sum(map(_random_letters, answers)) >= 2
 
 
 def _in_background(work, *args) -> None:
